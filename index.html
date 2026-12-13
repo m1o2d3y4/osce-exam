@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان أوسكي التروبيكال</title>
+<meta name="claude:search" content="An interactive OSCE practice exam for tropical medicine abdominal stations: inspection, liver and spleen palpation, shifting dullness and transmitted thrill. You stand at an illustrated patient's bedside, choose actions, tap where to place your hand, comment on findings and answer the examiner's question, then get a checklist score with strengths and weak points. A spoken mode lets you talk to the patient in Egyptian Arabic and answer the examiner by voice, with follow-up questions, to practise speaking without stress. Also a viva flashcard bank. Arabic interface with English medical terms, like a clinical exam simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f6,#071a19);--ink:light-dark(#0b2523,#e7f3f1);--mut:light-dark(#4b6663,#9fbab6);
+--teal:#0b6b66;--teal2:light-dark(#d5ebe8,#0f3532);--card:light-dark(#ffffff,#0d2725);--line:light-dark(#cfe0dd,#1e4542);
+--acc:#ff5d3d;--ok:light-dark(#127a46,#57d18f);--bad:light-dark(#c2361c,#ff8a70);--warn:light-dark(#9a6a00,#f3c35a);
+--skin:#e8b896;--skin2:#d49b76;--sheet:light-dark(#ffffff,#dfe9e7);--gown:#6fa8c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.en{direction:ltr;unicode-bidi:isolate}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:0 0 14px}
+h3{margin:0 0 8px;font-size:19px}
+p{margin:0 0 10px}
+.hero{background:var(--teal);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.hero p{color:#d9f1ee;max-width:60ch;font-size:17px}
+.hero svg{width:100%;max-height:430px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
+.btn{border:0;border-radius:12px;padding:11px 20px;min-height:46px;font-weight:700;background:var(--acc);color:#fff}
+.btn.sec{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.ghost{background:var(--teal2);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.michelp{margin:8px 0;padding:10px 14px;border-radius:10px;background:#fff7e6;color:#3b2a00;border:1px solid #f0c36d;line-height:1.7;text-align:right}.michelp ol{margin:6px 0;padding-inline-start:22px}.michelp p{margin:4px 0 0}.michelp b[dir=ltr]{unicode-bidi:isolate}
+.dgp{margin:14px 0;padding:14px 16px;border:1px solid rgba(255,255,255,.35);border-radius:12px}.dgp input{min-width:240px;padding:6px 8px;border-radius:8px;border:1px solid #cfd8dc;font:inherit}
+.set{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0 6px;color:#e8f7f5}
+.set label{display:flex;gap:8px;align-items:center;font-weight:600}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:4px 10px;background:#fff;color:#0b2523}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.st .code{font-weight:800;color:var(--teal);font-size:14px}
+:root[data-theme=dark] .st .code{color:#7fd3cb}
+.st .nm{font-weight:700;font-size:18px;line-height:1.3}
+.st small{color:var(--mut);font-size:14px}
+.st .btn{margin-top:auto;align-self:flex-start}
+.tag{display:inline-block;font-size:13px;border-radius:99px;padding:1px 10px;background:var(--teal2);font-weight:600}
+.tag.u{background:light-dark(#fff1d6,#3a2c08);color:var(--warn)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:f}
+.flow div{background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line)}
+.flow b{display:block;color:var(--acc);font-size:15px}
+.note{color:var(--mut);font-size:14px}
+/* exam view */
+.top{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:8px max(3vw,12px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top b{font-size:16px}
+.top .tm{font-weight:800;font-variant-numeric:tabular-nums;background:#00000030;border-radius:8px;padding:2px 10px}
+.top .tm.low{background:var(--acc)}
+.top button{background:#ffffff22;border:0;border-radius:10px;color:#fff;min-height:40px;padding:4px 12px}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:14px max(3vw,12px) 40px}
+@media(max-width:820px){.exam{grid-template-columns:1fr}}
+.stage{background:light-dark(#e3eeec,#0b2422);border-radius:18px;position:relative;overflow:hidden;align-self:start}
+@media(min-width:821px){.stage{position:sticky;top:64px}}
+.stage svg{display:block;width:100%;height:auto;max-height:72vh}
+@media(max-width:820px){.stage svg{max-height:46vh}}
+.cap{position:absolute;inset-inline:10px;bottom:8px;background:#071a19d9;color:#fff;border-radius:10px;padding:4px 10px;font-size:14px;text-align:center}
+.cap:empty{display:none}
+.exr{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.exr svg{flex:none;width:58px;height:58px}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:16px;border-start-start-radius:4px;padding:10px 14px;flex:1}
+.bub .en{font-weight:600}
+.bub small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.prog{height:6px;background:var(--teal2);border-radius:9px;margin-bottom:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.q{font-weight:700;font-size:18px;margin-bottom:6px}
+.cue{background:var(--teal2);border-radius:12px;padding:8px 12px;margin:8px 0 12px}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:var(--teal)}
+.opt.on{border-color:var(--acc);background:light-dark(#fff0ec,#3a1a12)}
+.opt.good{border-color:var(--ok)}
+.opt.badc{border-color:var(--bad)}
+.opt .bx{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--mut)}
+.opt.on .bx{background:var(--acc);border-color:var(--acc)}
+.ord{display:grid;gap:7px;margin:10px 0}.ord .opt{min-height:42px;padding:8px 12px}.num{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-weight:700;font-size:13px}.opt.on .num{background:var(--acc);border-color:var(--acc);color:#fff}
+.seq{margin:6px 0 10px;padding-inline-start:22px}.seq li{margin:3px 0}.seq li.bad{color:var(--bad);font-weight:700}
+.diff{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.diff summary{cursor:pointer;font-weight:700}.df{border-top:1px dashed var(--line);padding:8px 0;font-size:14px}.df:first-of-type{border-top:0}.lb{display:inline-block;min-width:56px;font-weight:700;color:var(--teal)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tiles .opt{font-size:15px;padding:8px 10px}
+.fb{border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.fb.y{background:light-dark(#e2f5ea,#0f3021)}.fb.n{background:light-dark(#fde9e4,#3a1710)}
+.fb ul{margin:4px 0;padding-inline-start:20px}
+.hint{color:var(--mut);font-size:14px}
+.perc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+/* report */
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.big{font-size:clamp(48px,8vw,76px);font-weight:800;line-height:1;color:var(--acc)}
+.items{display:grid;gap:6px;margin:10px 0 18px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:10px;align-items:center;font-size:15px}
+.it .bar{height:10px;background:var(--teal2);border-radius:9px;overflow:hidden}
+.it .bar i{display:block;height:100%;background:var(--ok)}
+.it.part .bar i{background:var(--warn)}.it.zero .bar i{background:var(--bad)}
+.it span:last-child{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:520px){.it{grid-template-columns:minmax(0,1fr) 70px 50px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin-bottom:8px}
+.box.s h3{color:var(--ok)}.box.w h3{color:var(--bad)}
+.pg{font-size:13px;font-weight:700;background:var(--teal2);border-radius:6px;padding:0 6px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:760px;margin:0 auto}
+.card .en.qq{font-size:21px;font-weight:700;display:block;margin:8px 0 14px}
+.ans{background:var(--teal2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.vid{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:4px 12px;border-radius:99px;background:light-dark(#ffe6df,#3a1a12);color:light-dark(#9b2a12,#ffb3a0);font-weight:700;font-size:14px;text-decoration:none}
+.vid:hover{text-decoration:underline}
+.vids{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.hid{display:none!important}
+#stp.lock{pointer-events:none}
+@keyframes strk{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px)}55%{transform:translateY(3px)}}
+svg .strk{animation:strk .6s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+@keyframes wv{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(var(--dx));opacity:0}}
+svg .wave path{animation:wv 1.2s ease-out infinite}
+@keyframes popin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+svg .pop{animation:popin .28s ease-out;transform-box:fill-box;transform-origin:center bottom}
+@media (prefers-reduced-motion:reduce){svg .strk,svg .wave path,svg .pop{animation:none}}
+.brh{display:flex;align-items:center;gap:10px;margin:10px 0 12px;background:var(--teal2);border-radius:12px;padding:8px 12px}
+.brh .bt{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.brh .bt i{display:block;height:100%;width:0;background:var(--teal);transition:width .12s linear}
+.brh b{min-width:48px;text-align:center;border-radius:8px;padding:0 8px;background:var(--card)}
+.brh b.in{background:var(--teal);color:#fff}.brh b.warn{outline:2px solid var(--acc)}
+.top .tm{display:inline-flex;align-items:center;gap:6px}
+.top .ring{width:18px;height:18px;border-radius:50%;background:conic-gradient(#fff calc(var(--p,1)*360deg),#ffffff40 0)}
+.top #vo{background:#00000030;border:0;border-radius:8px;padding:2px 10px;color:#fff}
+.top #vo[aria-pressed=true]{background:#fff;color:var(--teal)}
+.score .donut{width:120px;height:120px;flex:none;color:var(--ink)}
+.spark{width:220px;max-width:100%;height:56px;display:block}
+.hl{display:block;font-size:13px;color:var(--mut)}
+.trend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+svg .rg{fill:transparent;stroke:none}
+svg.tap .rg{cursor:pointer}
+svg.tap .rg:hover{fill:#ff5d3d33}
+.chat{display:grid;gap:8px;max-height:300px;overflow:auto;margin:10px 0;padding:4px}
+.msg{border-radius:14px;padding:8px 12px;max-width:88%;font-size:15px;line-height:1.5}
+.msg b{display:block;font-size:12px;color:var(--mut)}
+.msg.me{justify-self:start;background:var(--teal2)}
+.msg.pt{justify-self:end;background:light-dark(#fbeee4,#3a2a1c)}
+.msg.ex{justify-self:end;background:light-dark(#e6eef7,#142636)}
+.tkin{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.tkin textarea{flex:1 1 220px;font:inherit;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;min-height:48px;resize:vertical}
+.btn.mic{background:var(--teal)}.btn.mic.rec{background:var(--acc);animation:pls 1.2s ease-in-out infinite}
+@keyframes pls{50%{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.btn.mic.rec{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="band"><p>جاري التحميل…</p></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>(Math.round(n*100)/100).toString();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- examiner questions, all from the file's "From past exams" ---------- */
+const POOL={
+hist:{n:'History taking',pg:'5',q:[
+['What are the types of jaundice?','Pre-hepatic (haemolytic), hepatic (cirrhosis, hepatitis), post-hepatic (obstructive: gallstone, pancreatic head tumour, Fasciola)']]},
+insp:{n:'Inspection',pg:'15–18',q:[
+['How do you know the flanks are full?','You cannot insinuate your hand between the flank and the bed'],
+['Causes of a symmetrically distended abdomen?','The 5 F: fat, fluid, fetus, flatus (most common), faeces'],
+['Causes of an asymmetrically distended abdomen?','Hernia, organomegaly (liver, spleen), a mass (HCC, cyst, tumour, lipoma)'],
+['Causes of a scaphoid abdomen?','Starvation, dehydration, cancer stomach, TB peritonitis, perforation peritonitis'],
+['What is the normal subcostal angle?','70 to 110 degrees'],
+['Causes of a wide subcostal angle?','Organomegaly, ascites, pregnancy, obesity; COPD and emphysema'],
+['Causes of a narrow subcostal angle?','Visceroptosis, flat chest, atelectasis, lung fibrosis, pectus carinatum'],
+['Name the test for divarication of recti.','The rising up (raising up) test'],
+['How do you differentiate an extra- from an intra-abdominal swelling?','Patient raises the head: extra-abdominal becomes more prominent, intra-abdominal disappears'],
+['How do you differentiate a lipoma from a hernia?','Impulse on cough: a hernia gives an impulse, a lipoma does not'],
+['Normal site of the umbilicus?','Midway between the xiphisternum and the symphysis pubis'],
+['Causes of an everted umbilicus?','Raised intra-abdominal pressure: ascites, pregnancy, umbilical hernia'],
+['Name the pigmentation around the umbilicus and in the flanks?','Cullen\'s sign (umbilicus) and Grey Turner\'s sign (flanks): intra-abdominal or retroperitoneal haemorrhage'],
+['Criteria of a collateral vein?','Dilated, elongated, tortuous and congested, elevating the overlying skin'],
+['Which test differentiates portal hypertension from IVC obstruction?','Milking test below the umbilicus: filling from below upwards = IVC; away from the umbilicus = portal hypertension'],
+['Where do you inspect for spider angioma?','Above the nipple line (chest, neck, face, shoulders), never on the abdomen'],
+['Where does an epigastric pulsation come from?','Hand diagonal: fingertips from above = ventricular, underside of fingers = aortic, palm over right hypochondrium = hepatic'],
+['Types and causes of striae?','Rubra (recent operation, Cushing), alba (ascites, obesity, old scars), nigra (pregnancy)'],
+['Which sign goes with severe abdominal wall oedema?','Peau d\'orange: SBP in a cirrhotic, ovarian carcinoma in a non-cirrhotic woman'],
+['Cause of scanty hair in hepatocellular failure?','Hyperoestrogenaemia: the cirrhotic liver cannot metabolise oestrogen']]},
+spleen:{n:'Spleen',pg:'25–26',q:[
+['Causes of a huge spleen?','Schistosomiasis, malaria, visceral leishmaniasis; thalassaemia major, CML, myelofibrosis, lymphoma'],
+['Causes of a tender spleen?','Infarction, abscess, congestive splenomegaly, malaria, typhoid, brucellosis, EBV, infective endocarditis (most important)'],
+['Types of splenic pain?','Dull aching (capsule), dragging (ligaments), stitching (perisplenitis), stabbing (infarction), throbbing (abscess)'],
+['Which pain does the spleen never cause?','Colicky pain, because it has no smooth muscle'],
+['Criteria of hypersplenism?','Splenomegaly, cytopenia (platelets first), hypercellular marrow with reticulocytosis, correction by splenectomy'],
+['Causes of a soft spleen and of a hard spleen?','Soft: infections (typhoid, brucella). Hard: malignancy (lymphoma, leukaemia)'],
+['How do you know the mass you feel is the spleen?','The notch on the anterior border, the definitive sign'],
+['Is the lower pole of an enlarged spleen rounded or sharp?','Rounded; the notch is on the anterior border near the hilum'],
+['When is the splenic notch absent?','Slightly enlarged spleen, malignant infiltration, fixation by adhesions'],
+['Other methods of palpating the spleen?','Bimanual, right lateral position, hooking (Middleton), dipping in tense ascites'],
+['Causes of hyposplenism?','Sickle cell anaemia (autosplenectomy) and coeliac disease with autoimmune disease'],
+['Splenic versus renal swelling?','Spleen: notch, moves with respiration, not ballottable, dull Traube\'s. Kidney: ballottable, band of resonance']]},
+asc:{n:'Ascites',pg:'34–36',q:[
+['Definition of ascites?','Pathological accumulation of free, non-purulent fluid in the peritoneal cavity'],
+['What is SAAG and what does it differentiate?','Serum albumin minus ascitic albumin: ≥ 1.1 g/dl portal hypertension, < 1.1 non-portal causes'],
+['Causes of high-SAAG ascites?','Cirrhosis (about 80%), heart failure, Budd-Chiari syndrome, portal vein thrombosis'],
+['What is Meigs syndrome?','Ovarian tumour (fibroma) with ascites and a right pleural effusion, resolving after removal'],
+['What is SBP and its treatment?','Infected ascitic fluid with no surgical source; neutrophils > 250/mm³; 3rd-generation cephalosporin plus albumin'],
+['Treatment of hepatorenal syndrome?','Albumin plus terlipressin (or vasopressin); midodrine with octreotide as alternative'],
+['Shifting dullness stays dull after turning. What does it mean?','Something fixed underneath (mass, organomegaly, tumour), not free fluid'],
+['Why does the patient put his hand in the midline in the thrill test?','To block the wave through the skin and fat, so the thrill felt is a true fluid wave'],
+['Which test do you do for tense ascites?','Transmitted thrill; positive means tense ascites needing urgent paracentesis'],
+['Why percuss at the umbilicus and not above or below it?','Fluid collects there most freely; above is the stomach (gas), below is the bladder or pelvic bone'],
+['Complications of paracentesis?','Bleeding, infection, leakage, post-paracentesis circulatory disturbance, intestinal perforation'],
+['Which ascites is a transudate but behaves like an exudate (low SAAG)?','Nephrotic syndrome'],
+['Diuretics in ascites and their doses?','Spironolactone 100 up to 400 mg/day and furosemide 40 up to 160 mg/day, salt 4–6 g/day'],
+['Difference between tense and severe ascites?','Both give a thrill; in tense ascites the skin cannot be pinched, in severe it can'],
+['Treatment of refractory ascites?','Salt restriction, high-dose diuretics, large-volume paracentesis with albumin, TIPS, transplantation'],
+['Signs of ascites on inspection?','Distension (transverse > longitudinal), full flanks, wide subcostal angle, divarication, para-umbilical hernia, umbilicus shifted down']]},
+liver:{n:'Liver',pg:'44–45',q:[
+['Causes of an enlarged tender liver?','Congestion (right heart failure), acute hepatitis A or E, typhoid, brucella, EBV, liver abscess, late HCC'],
+['Causes of a pulsating liver?','Tricuspid regurgitation (most important), huge haemangioma, huge HCC, arteriovenous malformation'],
+['Causes of a firm and irregular liver?','Hepatocellular carcinoma and metastatic disease'],
+['How do you examine the left lobe of the liver?','From the midline suprapubic region upwards to the epigastrium; measure below the xiphisternum'],
+['What is the normal liver span?','12 to 15 cm, upper border by percussion to lower border by palpation, mid-clavicular line'],
+['Hepatojugular reflux: what does it mean?','Sustained rise ≥ 4 cm = right heart failure; no rise = Budd-Chiari or IVC obstruction'],
+['Why is the liver not palpable in a cirrhotic patient?','Decompensated cirrhosis gives a shrunken fibrotic liver'],
+['Causes of a palpable liver that is not enlarged?','Emphysema, subphrenic abscess, Riedel lobe or ptosed liver'],
+['Causes of hepatomegaly, by group?','Infectious, autoimmune, metabolic, infiltrative, biliary, space-occupying, haematological, congestive, drugs']]},
+portal:{n:'Portal hypertension',pg:'48',q:[
+['Causes of portal hypertension?','Pre-hepatic (portal vein thrombosis), hepatic (cirrhosis, schistosomiasis), post-hepatic (Budd-Chiari, IVC obstruction, right heart failure)'],
+['Management of portal hypertension?','Beta-blockers for small varices, band ligation for bleeding, TIPS when bleeding won\'t stop'],
+['Substance used in sclerotherapy for gastric varices?','Histoacryl with lipiodol']]}
+};
+
+/* ---------- videos the user sent, mapped to stations ---------- */
+const VID={asc:['Ascites case','https://youtu.be/gx7QIIjsvW0'],insp:['Abdominal inspection','https://youtu.be/gD-5fgvk4As'],palp:['Abdominal palpation','https://youtu.be/J-gQVNpvuHk'],liver:['Liver palpation','https://youtu.be/pdKIaAPgKMA'],spleen:['Splenomegaly','https://youtu.be/MhEKJ8scsag'],perc:['Percussion of the abdomen','https://youtu.be/dc0-6sHaQNA']};
+const SVID={insp:['insp'],liver:['liver','palp'],liver2:['liver','palp'],spleen:['spleen','palp'],shift:['perc','asc'],thrill:['asc','perc']};
+const vlink=k=>`<a class="vid" href="${VID[k][1]}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> <span class="en">${esc(VID[k][0])}</span></a>`;
+const vlinks=id=>(SVID[id]||[]).map(vlink).join('');
+
+/* ---------- step order from the videos (r = group: same r may come in any order) ---------- */
+const SEQ={
+insp:{v:'insp',s:[
+ ['Greet, introduce yourself and ask permission',1],['Stand on the patient\'s right side',2],['Patient lying flat and centred, arms by the sides',3],['Expose from the nipple line down, including the flanks',4],
+ ['Look from the foot of the bed, then from the side at abdomen level',5],
+ ['Contour and shape of the abdomen',6],['Flanks',6],
+ ['Epigastric pulsation (deep breath and hold)',7],['Subcostal angle',7],['Divarication of recti (raise the head)',7],['Respiratory and intestinal movements',7],
+ ['Umbilicus: site, shape, cough impulse, pigmentation, veins',8],['Skin: veins, striae, hair, spider naevi above the nipple line',9],
+ ['Cover and thank the patient',10],['Present your findings to the examiner',11]]},
+liver:{v:'liver',s:[
+ ['Greet, introduce yourself and ask permission',1],['Patient supine, arms by the sides, knees flexed',2],['Stand on the patient\'s right side',2],['Expose the abdomen',2],
+ ['Superficial palpation of the nine regions, tender area last, watching the face',3],
+ ['Deep palpation from the right iliac fossa, fingers parallel to the costal margin',4],['Advance with each breath until the edge hits your index finger',5],
+ ['Describe the edge: size, border, consistency, surface, tenderness',6],
+ ['Bimanual palpation for pulsation',7],['Percuss the upper border down the mid-clavicular line (span)',7],['Left lobe from the midline upwards',7],
+ ['Cover and thank the patient',8],['Present your findings to the examiner',9]]},
+liver2:{v:'liver',s:[
+ ['Greet, introduce yourself and ask permission',1],['Patient supine, arms by the sides, knees flexed',2],['Stand on the patient\'s right side',2],['Expose the abdomen',2],
+ ['Superficial palpation of the nine regions, tender area last, watching the face',3],
+ ['Deep palpation from the right iliac fossa, straight up the mid-clavicular line',4],['Advance with each breath until the edge hits your index finger',5],
+ ['Describe the edge: size, border, consistency, surface, tenderness, skin',6],
+ ['Bimanual palpation for pulsation',7],['Percuss the upper border down the mid-clavicular line (span)',7],
+ ['Sit the patient at 45° and test hepatojugular reflux',8],
+ ['Cover and thank the patient',9],['Present your findings to the examiner',10]]},
+spleen:{v:'spleen',s:[
+ ['Greet, introduce yourself and ask permission',1],['Expose from the xiphisternum to the symphysis pubis, knees flexed',2],['Stand on the patient\'s right side, facing the head',2],
+ ['Start deep palpation in the right iliac fossa, fingers flat',3],['Move diagonally towards the left hypochondrium, deep breath with each move',4],
+ ['Site',5],['Size in the patient\'s fingers',6],['Lower pole',7],['Consistency',8],['Surface',9],['Notch on the anterior border',10],['Tenderness, from the patient\'s face',11],
+ ['Percuss Traube\'s area',12],['Cover and thank the patient',13],['Present your findings to the examiner',14]]},
+shift:{v:'perc',s:[
+ ['Greet, introduce yourself and ask permission',1],['Patient supine, exposed; stand on the right',2],
+ ['Pleximeter finger parallel to the flank, strike from the wrist',3],['Percuss from the umbilicus outwards to the flank until dull',4],
+ ['Keep the finger on the dull spot',5],['Roll the patient to the opposite side',6],['Wait for the fluid to settle',7],['Percuss the same spot again',8],
+ ['Bring the patient back supine, wait and percuss again',9],['Report positive or negative',10],['Cover and thank the patient',11],['Present your findings to the examiner',12]]},
+thrill:{v:'asc',s:[
+ ['Greet, introduce yourself and ask permission',1],['Patient supine, exposed; stand on the right',2],
+ ['Patient presses the edge of his hand vertically along the midline',3],['Your palm flat on one flank',4],['Flick the opposite flank',5],['Feel for the wave in the receiving hand',6],
+ ['Report positive or negative',7],['Cover and thank the patient',8],['Present your findings to the examiner',9]]}
+};
+/* where the videos and the file differ: [topic, video, file, what the checklist marks] */
+const DIFF={
+insp:[
+ ['Order of the items','Video: contour, flanks, then epigastric pulsation, subcostal angle, divarication, respiration, then umbilicus, skin.','File p7: flanks, contour, then subcostal angle, epigastric pulsation, movements, divarication, then umbilicus, skin (2 / 4 / 2 rule).','Sheet p18 marks each of the 12 points; the file says skipping the sequence loses marks. The exam here accepts any order inside each group of the 2 / 4 / 2.'],
+ ['Items named','Video adds scars and gynaecomastia under skin, and has no separate localised bulge or hernial orifices.','File checklist has localised bulge, hernial orifices and hair distribution as separate points.','The sheet marks the file\'s 12 points.'],
+ ['Striae alba','Video: obesity and old operations.','File p13: ascites, obesity, old scars, weight loss.','The file\'s list.'],
+ ['Exposure','Video: nipple line to the groins.','File p6: nipple line down, including the flanks.','Exposure is one mark either way.']],
+liver:[
+ ['Steps after the edge','Video: describe the edge, bimanual for pulsation, upper border by percussion, then the left lobe.','File p40: right lobe, left lobe, tidal percussion for the upper border, then bimanual.','The sheet does not mark this order; the exam here accepts any order of these three.'],
+ ['Breathing','Video: press in and up as he breathes out, before the next breath.','File p40: move after he exhales and before the next breath; keep the hand steady during the deep breath.','Same idea; the sheet marks "pressed the hand steady during deep breath".'],
+ ['Superficial palpation','Video: all nine regions first.','File p40: also first.','The sheet gives it no mark; the step order here scores it.']],
+liver2:[
+ ['Hepatojugular reflux','Video: patient at 45–55°, press 10–15 s; a transient rise under 3 cm is normal.','File p43: 45°, press about 30 s; sustained rise ≥ 4 cm = right heart failure, no rise = Budd-Chiari. The file\'s own Q&A says 10 s.','The sheet marks the HJR item; the answers here follow p43.'],
+ ['Steps after the edge','Video: bimanual for pulsation, then upper border by percussion.','File p40: tidal percussion then bimanual.','Not marked; either order accepted.']],
+spleen:[
+ ['Order of the description','Video: site, size, lower pole, consistency, surface, notch, tenderness.','File p21–22 has no fixed order and no spleen checklist.','No sheet in the file; this station\'s marks are a practice split. The steps here follow the video.'],
+ ['Superficial palpation','Video: goes straight to deep palpation.','File p19: in a spleen station go straight to deep palpation.','Both agree.']],
+shift:[
+ ['Direction of rolling','Ascites video turns the patient to the right; percussion video rolls to the left, then to the right.','File p31–32: percuss towards the right flank first to avoid the spleen, then roll the patient to the opposite side.','The sheet marks "turned to the opposite side without raising the hand".'],
+ ['Waiting time','Ascites video about 30 s; percussion video 10–15 s.','File p31: 15–30 s; p32: about 30 s.','The sheet marks "waited, then percussed again"; the answer here is about 30 s.'],
+ ['Fingers','Videos: middle finger as pleximeter, strike twice from the wrist.','File p32 says "keep the fingers spread and flat" and also lists "holding the fingers apart" as a mistake. The file contradicts itself here.','Not marked on the sheet. Ask your tutor which one your examiner wants.']],
+thrill:[
+ ['Technique','Videos: edge of the patient\'s hand vertical along the midline, palm on one flank, flick the other; positive = tense ascites, over 5 L.','File p31–32: the same.','No difference.']]
+};
+const MORE={
+insp:{q:'قبل ما تقول خلصت: في حاجة تانية لازم تبص عليها؟',pg:'10–15',o:[
+ {t:'Ask the patient to cough and look at the umbilicus and hernial orifices for an impulse',ok:1,w:.5,pg:'10–11'},
+ {t:'Look above the nipple line for spider naevi and gynaecomastia',ok:1,w:.5,pg:'14–15'},
+ {t:'Palpate the liver edge to confirm',ok:0,why:'Inspection is eyes only; the liver is felt in its own station',pg:'6'},
+ {t:'Say you have finished, then go back to check a missed item',ok:0,why:'Once you state the examination is over you cannot go back',pg:'6'}]},
+liver:{q:'غير حافة الكبد، إيه الخطوات اللي لازم تعملها في محطة الكبد؟ اختار كلهم.',pg:'40',o:[
+ {t:'Bimanual palpation: left hand behind the lower ribs, feel for pulsation',ok:1,w:.25,pg:'40'},
+ {t:'Percuss the upper border from the 2nd intercostal space down the mid-clavicular line',ok:1,w:.25,pg:'40'},
+ {t:'Palpate the left lobe from the midline upwards to the epigastrium',ok:1,w:.25,pg:'40'},
+ {t:'Superficial palpation of the nine regions before the deep palpation',ok:1,w:.25,pg:'40'},
+ {t:'Percuss the upper border of the left lobe',ok:0,why:'Its upper border cannot be percussed because of the sternum',pg:'40'},
+ {t:'Stand on the left side for a better reach',ok:0,why:'Standing on the left is a fatal error; only spleen hooking is done from the left',pg:'40'}]},
+liver2:{q:'غير حافة الكبد، إيه الخطوات اللي لازم تعملها؟ اختار كلهم.',pg:'40',o:[
+ {t:'Bimanual palpation: left hand behind the lower ribs, feel for pulsation',ok:1,w:.25,pg:'40'},
+ {t:'Percuss the upper border down the mid-clavicular line to get the span (12–15 cm)',ok:1,w:.5,pg:'40'},
+ {t:'Superficial palpation of the nine regions before the deep palpation',ok:1,w:.25,pg:'40'},
+ {t:'Do hepatojugular reflux with the patient lying flat',ok:0,why:'Lying flat congests the neck veins and makes the test invalid; sit him at 45°',pg:'43'},
+ {t:'Stand on the left side for a better reach',ok:0,why:'Standing on the left is a fatal error; only spleen hooking is done from the left',pg:'40'}]},
+spleen:{q:'خلصت الوصف. في حاجة تانية تعملها في محطة الطحال؟',pg:'19–25',o:[
+ {t:'Percuss Traube\'s area',ok:1,w:.5,pg:'23'},
+ {t:'If the spleen is not felt: bimanual, right lateral position or hooking',ok:1,w:.5,pg:'20'},
+ {t:'Superficial palpation of the nine regions first',ok:0,why:'In a station that is only for the spleen you go straight to deep palpation',pg:'19'},
+ {t:'Use the hooking method standing on the right',ok:0,why:'Hooking is the one method done standing on the patient\'s left',pg:'20, 40'}]},
+shift:{q:'قبل ما تقول النتيجة: إيه اللي ممكن يكمّل الاختبار؟ اختار كل الصح.',pg:'31–32',o:[
+ {t:'Bring the patient back supine, wait and percuss the same spot again',ok:1,w:.5,pg:'32'},
+ {t:'If the flank stays resonant, do the modified shifting dullness (roll towards the percussed side)',ok:1,w:.5,pg:'31'},
+ {t:'Percuss with the flat of the hand for a louder note',ok:0,why:'The flat hand muffles the note and the change is lost; use the middle finger',pg:'32'},
+ {t:'Strike hard so the note is clear',ok:0,why:'Strike gently; hurting the patient in an exam is a major error',pg:'31'}]},
+thrill:{q:'الممتحن بيسألك عن الاختبار. اختار كل اللي صح.',pg:'31–36',o:[
+ {t:'The hand in the midline blocks the wave through skin and fat',ok:1,w:.5,pg:'34–36'},
+ {t:'A positive thrill means tense ascites, over 5 L, needing emergency paracentesis',ok:1,w:.5,pg:'31'},
+ {t:'The patient lays his hand flat across the abdomen',ok:0,why:'It is the edge of the hand, pressed firmly along the midline',pg:'31'},
+ {t:'A thrill is the test for mild ascites',ok:0,why:'Mild ascites is found by modified shifting dullness; the thrill is for massive ascites',pg:'31'}]}
+};
+function PRESENT(id,v){
+ const L=(a,b)=>a?b[0]:b[1];
+ if(id==='insp')return[
+  ['Symmetrical distension, full flanks, wide subcostal angle, divarication of recti, no epigastric pulsation, everted umbilicus shifted down, caput medusae, striae alba, scanty hair: ascites with signs of portal hypertension and liver cell failure',1],
+  ['Asymmetrical distension with a localised bulge in the right hypochondrium: an abdominal mass',0],
+  ['Symmetrical distension, veins filling from below upwards: IVC obstruction',0],
+  ['Scaphoid abdomen with empty flanks: no abnormality',0]];
+ if(id==='liver'||id==='liver2'){
+  const base=(cm,b,c,s,t)=>`Liver felt ${cm} cm below the right costal margin in the mid-clavicular line, ${b?'rounded':'sharp'} border, ${['soft','firm','hard'][c]}, ${s?'nodular':'smooth'}, ${t?'tender':'not tender'}`;
+  const ex=id==='liver2'?(p,h)=>`, ${p?'pulsatile':'not pulsatile'}, hepatojugular reflux ${h?'positive':'not sustained'}`:()=>'';
+  const ok=base(v.cm,v.bord,v.cons,v.surf,v.tender)+ex(v.pulse,v.hjr);
+  return[[ok,1],[base(v.cm+2,v.bord,v.cons,v.surf,v.tender)+ex(v.pulse,v.hjr),0],[base(v.cm,!v.bord,v.cons,v.surf,!v.tender)+ex(v.pulse,v.hjr),0],[base(v.cm,v.bord,v.cons===1?2:1,!v.surf,v.tender)+ex(!v.pulse,!v.hjr),0]];}
+ if(id==='spleen'){
+  const sz=f=>f>=9?'huge, crossing the umbilicus':f+' fingers below the left costal margin';
+  const b=(f,c,n,t)=>`Spleen felt in the left hypochondrium, ${sz(f)}, rounded lower pole, ${c?'firm':'soft'}, smooth, notch ${n?'felt':'not felt'} on the anterior border, ${t?'tender':'not tender'}`;
+  return[[b(v.f,v.cons,v.notch,v.tender),1],[b(v.f,!v.cons,v.notch,v.tender),0],[b(v.f===2?4:2,v.cons,!v.notch,v.tender),0],[b(v.f,v.cons,v.notch,!v.tender),0]];}
+ if(id==='shift')return v.pos?[['Shifting dullness positive: the dull flank turned resonant on rolling; free fluid, moderate ascites',1],['Shifting dullness negative: the note stayed dull',0],['Positive: tense ascites, over 5 L',0]]:[['Shifting dullness negative: the note stayed dull; something fixed underneath, not free fluid',1],['Positive: free fluid, moderate ascites',0],['Positive: mild ascites',0]];
+ if(id==='thrill')return v.pos?[['Transmitted thrill positive: tense ascites, over 5 L, needs emergency paracentesis',1],['Negative: no thrill',0],['Positive: mild ascites',0]]:[['Transmitted thrill negative: no fluid wave felt',1],['Positive: tense ascites',0],['Positive: moderate ascites',0]];
+}
+const EXTRA=[['order','Order of the steps (videos)',2,1],['more','Completing the examination',1,1],['present','Summary to the examiner',1,1],['viva','Examiner\'s follow-up questions',1,1]];
+const PRESENT_SAY={insp:'So, what are your findings?',liver:'Tell me about this liver.',liver2:'Tell me about this liver.',spleen:'Summarise your findings.',shift:'So, what did you find?',thrill:'What is your conclusion?'};
+
+/* ---------- shared steps ---------- */
+const approach=(flex,say)=>({t:'multi',k:'approach',pg:'6',say:say||'You may start when ready.',sayAr:'ابدأ لما تكون جاهز',
+ q:'قبل ما تلمس المريض: هتعمل إيه؟ اختار كل الخطوات اللي هتعملها.',
+ o:[{t:'Greet the patient and introduce yourself',ok:1,w:.25,a:'greet'},
+  {t:'Explain the procedure and ask permission',ok:1,w:.25,a:'explain'},
+  {t:'Expose the abdomen, from the nipple line down, including the flanks',ok:1,w:.25,a:'expose'},
+  {t:flex?'Arms alongside the body, with the thighs flexed':'Arms placed alongside the body',ok:1,w:.25,a:flex?'armsflex':'arms'},
+  {t:'Sit the patient up at 45°',ok:0,why:'The abdomen is examined with the patient lying flat and centred in bed; 45° is the position for hepatojugular reflux',pg:'6, 43'},
+  {t:'Start the examination straight away to save time',ok:0,why:'Greeting, explanation and exposure each carry marks on the sheet',pg:'6'}]});
+const ending=(w)=>({t:'multi',k:'cover',pg:'14',say:'Thank you. Anything else before we finish?',sayAr:'خلصت؟ في حاجة قبل ما نقفل؟',
+ q:'خلصت الفحص. هتعمل إيه دلوقتي؟',
+ o:[{t:'Cover the patient and thank him',ok:1,w:w,a:'cover'},
+  {t:'Tell the examiner you have finished',ok:1,w:0},
+  {t:'Leave the patient exposed for the next student',ok:0,why:'Covering and thanking the patient is a mark on every sheet',pg:'14'}]});
+const question=(pool)=>({t:'question',k:'question',pool});
+
+/* ---------- stations ---------- */
+const ST=[
+{id:'insp',code:'T1 & H3',name:'Inspection of the abdomen',ar:'فحص البطن بالنظر',official:1,pages:'6–18',sheet:18,
+ say:'This patient has abdominal distension. Inspect his abdomen and tell me your findings.',sayAr:'المريض عنده انتفاخ في البطن. افحصه بالنظر وقول الـ findings.',
+ items:[['approach','Approach to the patient',1],['tech','Inspection technique',1.5],['points','Observed: the 12 points',6],['cover','Covered and thanked the patient',.5],['question','Question',1]],
+ variants:[{}],
+ scene:()=>({distend:1,umb:'ever',veins:1,striae:1,hair:'scanty'}),
+ steps:()=>[approach(0,'Go ahead, the patient is ready.'),
+  {t:'multi',k:'tech',pg:'6–8',say:'Show me how you inspect.',sayAr:'وريني هتبص إزاي.',q:'هتبص على البطن منين؟ اختار كل اللي هتعمله.',
+   o:[{t:'Look from both ends of the bed (foot and head)',ok:1,w:.5,a:'foot'},
+    {t:'Look from both sides of the bed',ok:1,w:.5,a:'left'},
+    {t:'Look tangentially, with your eyes at the level of the abdomen',ok:1,w:.5,a:'tangent'},
+    {t:'Feel the abdomen for masses while you inspect',ok:0,why:'Inspection means the eyes only; you do not touch unless asked to demonstrate a test',pg:'6'},
+    {t:'Stay at the head of the bed for the whole inspection',ok:0,why:'Symmetry is judged from the foot of the bed and from the side',pg:'8'}]},
+  {t:'points'},
+  ending(.5),question('insp')],
+ points:[
+  ['Abdominal contour and shape','من آخر السرير: البطن منفوخة بالتساوي من الناحيتين، والعرض أكبر من الطول.',['Symmetrical distension (5 F, here fluid)','Asymmetrical distension (MeSI)','Scaphoid abdomen','Not distended'],'8'],
+  ['Flanks','حاولت تدخل إيدك بين جنب المريض والسرير: مش بتدخل.',['Full flanks','Empty flanks (normal)','Scaphoid flanks'],'8'],
+  ['Costal angle','صوابعك السبابة ماشية على حافة الضلوع لحد الـ xiphoid: الزاوية حوالي 120°.',['Wide subcostal angle (more than 110°)','Normal subcostal angle (70–110°)','Narrow subcostal angle'],'9'],
+  ['Divarication of recti','المريض رفع راسه وإيديه ورا راسه: ظهر بروز طولي في نص البطن.',['Divarication of recti present','Divarication absent','Epigastric hernia'],'10'],
+  ['Umbilicus','السُرّة بارزة لبره، ونازلة تحت نص المسافة بين الـ xiphisternum والـ symphysis pubis.',['Everted and shifted downwards','Shifted upwards (pelvic mass)','Deeply inverted (obesity)','Normal site and shape'],'10–11'],
+  ['Abdominal veins','أوردة متعرجة بارزة حوالين السرة. عملت milking test تحت السرة: الدم بيملى بعيد عن السرة، من فوق لتحت.',['Caput medusae, portal hypertension','Collaterals of IVC obstruction','Apparent veins (normal)'],'11'],
+  ['Epigastric pulsation','المريض خد نفس وحبسه ونزلت بعينك لمستوى البطن: مفيش نبض باين.',['Epigastric pulsation absent','Hepatic pulsation','Aortic pulsation','Ventricular pulsation'],'9–10'],
+  ['Visible peristalsis and movement','مفيش حركة أمعاء باينة. المريض راجل والبطن بتتحرك مع النفس أكتر من الصدر.',['No visible peristalsis, abdomino-thoracic breathing (male)','Visible peristalsis (obstruction)','Paradoxical movement','Thoraco-abdominal breathing'],'10'],
+  ['Localised bulge','مفيش بروز في مكان واحد. الانتفاخ كله متساوي.',['No localised bulge','Localised bulge (organ or mass)'],'8'],
+  ['Skin','خطوط بيضا على جلد البطن، ومفيش آثار هرش.',['Striae alba','Striae rubra','Striae nigra','Petechiae'],'13'],
+  ['Hair distribution','شعر العانة خفيف وحده العلوي مش واصل للسرة، زي توزيع الستات.',['Scanty, feminine pattern (hyperoestrogenaemia)','Normal male rhomboidal pattern'],'14'],
+  ['Hernial orifices','طلبت من المريض يكح: مفيش impulse.',['Hernial orifices free, no cough impulse','Hernia with a cough impulse'],'10–11']],
+ decoys:[['Spider naevi on the abdomen','Spider naevi are above the nipple line, never on the abdomen; it is a trick','14'],['Liver edge','The liver edge is felt by palpation, not seen on inspection','40'],['Shifting dullness','Shifting dullness is a percussion test, not inspection','31'],['Traube\'s area','Traube\'s area is percussed, not inspected','23']]},
+
+{id:'liver',code:'T1 & H1',name:'Palpation of the liver',ar:'جس الكبد',official:1,pages:'40–45',sheet:45,
+ say:'Palpate this patient\'s liver and comment on it.',sayAr:'اعمل جس للكبد وعلّق عليه.',
+ items:[['approach','Approach to the patient',1],['start','Started from the right iliac fossa',.5],['dir','Directed the hand upward and medially',.5],['press','Pressed the hand steady during deep breath',1],['size','Size in cm below the costal margin',1],['surface','Surface',1],['cons','Consistency',1],['border','Border',1],['notch','Notch',1],['tender','Tenderness',.5],['cover','Covered and thanked the patient',.5],['question','Question',1]],
+ variants:[{cm:4,surf:0,cons:1,bord:0,tender:0},{cm:6,surf:0,cons:1,bord:1,tender:1},{cm:2,surf:0,cons:0,bord:1,tender:0}],
+ scene:v=>({liver:v.cm}),
+ steps:v=>[approach(1),
+  {t:'tap',k:'start',w:.5,pg:'40',ok:['rif'],say:'Show me where you start.',sayAr:'وريني هتبدأ منين.',q:'اضغط على المكان اللي هتحط فيه إيدك عشان تبدأ الـ deep palpation.',right:'Start in the right iliac fossa'},
+  {t:'path',k:'dir',w:.5,pg:'40',say:'Which way does your hand go?',sayAr:'إيدك هتمشي إزاي؟',q:'وريني إيدك هتمشي إزاي لحد الـ costal margin.',end:'rhyp',allow:['rlum','rhyp'],right:'Upward and medially, towards the right costal margin',why:'You move from the right iliac fossa upwards towards the costal margin',bad:{lif:'The hand goes upward, fingers parallel to the costal margin',hypo:'You move from the right iliac fossa upwards towards the costal margin'}},
+  {t:'breath',k:'press',w:1,pg:'40',organ:'liver',x:148,say:'Take a deep breath in… and out.',sayAr:'(للمريض) خد نفس عميق… وطلّعه.',q:'جس الكبد مع نفس المريض لحد ما تحس بالحافة.',right:'Keep the hand pressed and steady while the patient takes a deep breath; advance between breaths',why:'Move after he exhales and before the next breath; keep it still while he breathes in'},
+  ...liverComments(v,['size','border','cons','surface','tender','notch']),
+  ending(.5),question('liver')]},
+
+{id:'liver2',code:'T2 & H2',name:'Liver palpation in the mid-clavicular line',ar:'جس الكبد على الـ mid-clavicular line',official:1,pages:'40–46',sheet:45,
+ say:'Palpate the liver in the right mid-clavicular line only, then comment.',sayAr:'اجس الكبد على الـ mid-clavicular line بس وعلّق.',
+ items:[['approach','Approach to the patient',1],['start','Started from the right iliac fossa',.5],['mcl','Restricted palpation to the mid-clavicular line',.5],['press','Pressed the hand steady during deep breath',1],['size','Size in cm below the costal margin (MCL)',1],['surface','Surface',1],['cons','Consistency',1],['border','Border',.5],['pulse','Pulsation',.5],['tender','Tenderness',.5],['skin','Skin overlying',.5],['hjr','Hepatojugular reflux',.5],['cover','Covered and thanked the patient',.5],['question','Question',1]],
+ variants:[{cm:6,surf:0,cons:1,bord:1,tender:1,pulse:1,skin:0,hjr:1},{cm:4,surf:0,cons:1,bord:0,tender:0,pulse:0,skin:0,hjr:0}],
+ scene:v=>({liver:v.cm,mcl:1}),
+ steps:v=>[approach(1),
+  {t:'tap',k:'start',w:.5,pg:'40',ok:['rif'],say:'Where do you begin?',sayAr:'هتبدأ منين؟',q:'اضغط على المكان اللي هتبدأ منه.',right:'Start in the right iliac fossa'},
+  {t:'single',k:'mcl',w:.5,pg:'45',q:'هتطلع بإيدك على أنهي خط؟',o:[['Straight up the right mid-clavicular line',1],['Diagonally towards the left hypochondrium',0,'Diagonal is the spleen\'s direction; this station restricts you to the mid-clavicular line'],['Up the midline',0,'The midline is for the left lobe; this station asks for the mid-clavicular line']]},
+  {t:'breath',k:'press',w:1,pg:'40',organ:'liver',x:165,say:'Take a deep breath in… and out.',sayAr:'(للمريض) خد نفس عميق… وطلّعه.',q:'اطلع على الـ mid-clavicular line مع نفس المريض لحد ما تحس بالحافة.',right:'Keep the hand pressed and steady while he takes a deep breath, and stop when the border is felt',why:'Move between breaths; keep it steady while he breathes in'},
+  ...liverComments(v,['size','border','cons','surface','tender','pulse','skin','hjr']),
+  ending(.5),question('liver')]},
+
+{id:'spleen',code:'Spleen',name:'Palpation of the spleen',ar:'جس الطحال',official:0,pages:'19–26',sheet:21,
+ say:'Examine this patient\'s spleen and comment.',sayAr:'افحص الطحال وعلّق.',
+ items:[['approach','Approach to the patient',1],['start','Started from the right iliac fossa',.5],['dir','Moved diagonally to the left hypochondrium',.5],['press','Deep breath with each movement',1],['site','Site',.5],['size','Size in the patient\'s fingers',1],['surface','Surface',1],['cons','Consistency',1],['notch','Notch',1],['pole','Lower pole',.5],['tender','Tenderness',.5],['cover','Covered and thanked the patient',.5],['question','Question',1]],
+ variants:[{f:4,cons:1,notch:1,tender:0},{f:9,cons:1,notch:1,tender:0},{f:2,cons:0,notch:0,tender:1}],
+ scene:v=>({spleen:v.f}),
+ steps:v=>[approach(1),
+  {t:'tap',k:'start',w:.5,pg:'19',ok:['rif'],say:'Where do you start?',sayAr:'هتبدأ منين؟',q:'اضغط على المكان اللي هتبدأ منه الـ deep palpation للطحال.',right:'Start in the right iliac fossa, so a large spleen is not missed'},
+  {t:'path',k:'dir',w:.5,pg:'19',say:'Which way does your hand go?',sayAr:'إيدك هتمشي إزاي؟',q:'وريني إيدك هتمشي إزاي ناحية الطحال.',end:'lhyp',need:['umb'],allow:['rlum','hypo','umb','llum','epi','lhyp'],right:'Diagonally: towards the umbilicus, then the left hypochondrium',why:'Diagonally: towards the umbilicus, then the left hypochondrium',bad:{rhyp:'That is the liver; the spleen grows down and medially, so you go diagonally to the left upper quadrant'}},
+  {t:'breath',k:'press',w:1,pg:'19',organ:'spleen',say:'Take a deep breath in… and out.',sayAr:'(للمريض) خد نفس عميق… وطلّعه.',q:'امشي ناحية الطحال مع نفس المريض لحد ما تحس بطرفه.',right:'Ask for a deep breath with each movement; the spleen moves down to hit your hand',why:'On inspiration the diaphragm pushes the spleen down onto your hand; move between breaths and keep the hand still while he breathes in'},
+  ...spleenComments(v),ending(.5),question('spleen')]},
+
+{id:'shift',code:'T5 & H5',name:'Shifting dullness',ar:'الـ shifting dullness',official:1,pages:'31–36',sheet:36,
+ say:'Examine this patient for shifting dullness.',sayAr:'اعمل shifting dullness للمريض.',
+ items:[['approach','Approach to the patient',1],['side','Choice of the side to be tested',.5],['perc','Started in the centre, parallel, percussed to dull',2],['roll','Turned to the opposite side without raising the hand',2],['wait','Waited, then percussed again',2],['rec','Recorded positive or negative',1],['cover','Covered and thanked the patient',.5],['question','Question',1]],
+ variants:[{pos:1},{pos:1},{pos:1},{pos:0}],
+ scene:()=>({distend:.6,row:1}),
+ steps:v=>[approach(1),
+  {t:'single',k:'side',w:.5,pg:'31',q:'هتقرع ناحية أنهي جنب الأول؟',o:[['Towards the right flank (my side), to avoid the spleen',1],['Towards the left flank',0,'Splenomegaly is common in portal hypertension and its dullness mimics ascites, so go to the right flank first'],['Down towards the pubis',0,'Shifting dullness goes from the centre to the flank']]},
+  {t:'perc'},
+  {t:'single',k:'roll',w:2,pg:'32',a:'roll',q:'لقيت الـ dull. هتقلب المريض إزاي؟',o:[['Keep my finger on the spot and roll him onto the opposite side, away from me',1],['Lift my hand, let him turn, then find the spot again',0,'Lifting the finger loses the level and you have to start again'],['Roll him towards me',0,'Rolling towards the percussed side is the modified shifting dullness, for mild ascites'],['Ask him to sit up',0,'He lies on the opposite side; sitting up is not part of the test']]},
+  {t:'single',k:'wait',w:2,pg:'32',q:'المريض اتقلب. هتعمل إيه؟',o:[['Wait about 30 seconds, then percuss the same spot again',1],['Percuss again at once',0,'Wait about 30 seconds for the fluid to settle'],['Percuss a new spot higher up',0,'The test is the change of note in the same spot']]},
+  {t:'reveal',kind:'shift'},
+  {t:'single',k:'rec',w:1,pg:'31',q:'إيه نتيجة الاختبار؟',o:v.pos?[['Positive: dull turned resonant, free fluid (moderate ascites, 1.5–5 L)',1],['Negative: no change of note',0,'The note changed from dull to resonant, so it is positive'],['Positive: tense ascites, more than 5 L',0,'Tense ascites is diagnosed by the transmitted thrill; shifting dullness detects moderate ascites']]:[['Negative: the note stayed dull, something fixed underneath, not free fluid',1],['Positive: free fluid',0,'Free fluid moves; a note that stays dull means a mass or organ'],['Positive: tense ascites',0,'The note did not change, so the test is negative']]},
+  ending(.5),question('asc')]},
+
+{id:'thrill',code:'T6 & H6',name:'Transmitted thrill',ar:'الـ transmitted thrill',official:1,pages:'31–37',sheet:36,
+ say:'Demonstrate the transmitted thrill on this patient.',sayAr:'اعمل الـ transmitted thrill.',
+ items:[['approach','Approach to the patient',1],['mid','Patient\'s hand in the midline',2],['flat','One hand flat over one lumbar region',2],['flick','Tapped the opposite lumbar region',2],['rep','Reported positive or negative',1],['cover','Covered and thanked the patient',1],['question','Question',1]],
+ variants:[{pos:1},{pos:1},{pos:1},{pos:0}],
+ scene:v=>({distend:v.pos?1.15:.6}),
+ steps:v=>[approach(1),
+  {t:'tap',k:'mid',w:2,pg:'32',ok:['epi','umb','hypo'],a:'midhand',say:'Begin.',sayAr:'ابدأ.',q:'المريض هيساعدك بحافة إيده. يحطها فين؟ اضغط على المكان.',right:'The edge of the patient\'s hand pressed firmly along the midline'},
+  {t:'tap',k:'flat',w:2,pg:'32',ok:['rlum','llum'],a:'flathand',q:'هتحط إيدك المفرودة فين؟',right:'One hand flat over one lumbar region (flank)'},
+  {t:'tap',k:'flick',w:2,pg:'32',ok:['opp'],a:'flick',q:'هتنقر فين؟',right:'Flick the opposite lumbar region'},
+  {t:'reveal',kind:'thrill'},
+  {t:'single',k:'rep',w:1,pg:'31',q:'إيه النتيجة؟',o:v.pos?[['Positive: thrill felt, tense ascites (more than 5 L), needs urgent paracentesis',1],['Negative',0,'The wave reached your hand, so it is positive'],['Positive: mild ascites',0,'A thrill means massive or tense ascites, more than 5 L']]:[['Negative: no thrill felt',1],['Positive: tense ascites',0,'No wave reached your hand, so it is negative'],['Positive: mild ascites',0,'No thrill was felt']]},
+  ending(1),question('asc')]}
+];
+
+/* ---------- full station: order, completion, summary, follow-up ---------- */
+ST.forEach(s=>{
+ s.items=s.items.concat(EXTRA);
+ const base=s.steps;
+ s.steps=v=>{
+  const a=base(v);
+  a.unshift({t:'order',k:'order',w:2,say:s.say,sayAr:s.sayAr});
+  const ci=a.findIndex(x=>x.k==='cover');
+  const m=MORE[s.id];
+  a.splice(ci,0,{t:'multi',k:'more',pg:m.pg,q:m.q,o:m.o,say:'Anything else you would do?',sayAr:'في حاجة تانية هتعملها؟'});
+  const qi=a.findIndex(x=>x.t==='question');
+  a.splice(qi,0,{t:'single',k:'present',w:1,pg:s.pages,say:PRESENT_SAY[s.id],sayAr:'قول الـ findings للممتحن.',q:'اختار الجملة اللي هتقولها للممتحن كملخص.',o:PRESENT(s.id,v)});
+  const pool=a.find(x=>x.t==='question').pool;
+  a.push({t:'question',k:'viva',w:.5,pool,n:2},{t:'question',k:'viva',w:.5,pool,n:3});
+  return a;
+ };
+});
+function lnds(r){const n=r.length,L=Array(n).fill(1),P=Array(n).fill(-1);for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(r[j]<=r[i]&&L[j]+1>L[i]){L[i]=L[j]+1;P[i]=j}let b=0;for(let i=1;i<n;i++)if(L[i]>L[b])b=i;const keep=new Set();for(let i=n?b:-1;i>=0;i=P[i])keep.add(i);return keep}
+function rOrder(st,box){
+ const S=SEQ[cur.s.id],items=S.s.map((x,i)=>({t:x[0],r:x[1],i}));let o;do{o=shuf(items)}while(items.length>2&&o.every((x,j)=>x.i===j));
+ const picked=[];
+ box.innerHTML=`<div class="q">قبل ما تبدأ: رتّب خطوات المحطة زي ما هتعملها قدام الممتحن.</div><p class="hint">دوس على الخطوات بالترتيب. كل خطوة في غير مكانها بتخصم نص درجة من درجتين. الخطوات اللي ترتيبها مش فارق (زي النقط الأربعة اللي في النص) متتحسبش عليك.</p><div class="ord" id="ordl"></div><div class="row"><button class="btn ghost" id="und">رجّع آخر خطوة</button><button class="btn" id="ok" disabled>تمام</button></div>`;
+ const draw=()=>{$('#ordl').innerHTML=o.map((x,j)=>{const p=picked.indexOf(j);return`<button class="opt ${p>=0?'on':''}" data-j="${j}" aria-pressed="${p>=0}"><span class="num">${p>=0?p+1:''}</span><span class="en">${esc(x.t)}</span></button>`}).join('');
+  $('#ordl').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(picked.includes(j))return;picked.push(j);draw()});$('#ok').disabled=picked.length<o.length};
+ draw();
+ $('#und').onclick=()=>{picked.pop();draw()};
+ $('#ok').onclick=()=>{
+  const seq=picked.map(j=>o[j]),keepI=lnds(seq.map(x=>x.r)),bad=seq.length-keepI.size;
+  addGot('order',Math.max(0,st.w-bad*.5));
+  const wr=seq.filter((x,j)=>!keepI.has(j));
+  wr.forEach(x=>{const ix=S.s.findIndex(y=>y[0]===x.t);cur.miss.push({k:'order',t:'Out of order: '+x.t+(ix>0?' (comes after: '+S.s[ix-1][0]+')':' (comes first)')})});
+  cur.mem.order=bad;
+  if(cfg.mode==='train'){
+   box.innerHTML=`<div class="q">${bad?`${bad} خطوة في غير مكانها`:'الترتيب صح.'}</div><p class="hint">الترتيب زي الفيديو:</p><ol class="seq">${S.s.map(x=>`<li class="en ${wr.some(w=>w.t===x[0])?'bad':''}">${esc(x[0])}</li>`).join('')}</ol><div class="vids">${vlink(S.v)}</div>${diffHTML(cur.s.id)}`;
+   fbBox(box,!bad,bad?`ضاع ${fmt(Math.min(st.w,bad*.5))} من درجتين على الترتيب.`:'خدت درجتين الترتيب.');
+  }else next();
+ };
+}
+function diffHTML(id){const d=DIFF[id]||[];return d.length?`<details class="diff"><summary>الفيديو والملف: فين بيختلفوا (${d.length})</summary>${d.map(x=>`<div class="df"><b class="en">${esc(x[0])}</b><div><span class="lb">الفيديو</span> <span class="en">${esc(x[1])}</span></div><div><span class="lb">الملف</span> <span class="en">${esc(x[2])}</span></div><div><span class="lb">التصحيح</span> <span class="en">${esc(x[3])}</span></div></div>`).join('')}</details>`:''}
+
+
+function liverComments(v,keys){
+ const C={
+  size:{n:'Size',q:'Size: بص على المسطرة. حافة الكبد تحت حافة الضلوع بكام؟',cue:'المسطرة على الـ mid-clavicular line، كل علامة 1 cm.',o:[2,4,6,8].map(c=>[c+' cm below the costal margin',c===v.cm]),pg:'41'},
+  surface:{n:'Surface',q:'Surface؟',cue:v.surf?'حاسس بعُقد على سطح الكبد.':'الحافة ماشية ناعمة تحت صوابعك من غير عُقد.',o:[['Smooth',!v.surf],['Nodular / irregular',!!v.surf]],pg:'41'},
+  cons:{n:'Consistency',q:'Consistency؟',cue:['ملمسه زي شفايفك.','ملمسه زي طرف مناخيرك.','ملمسه زي العضم.'][v.cons],o:[['Soft',v.cons===0],['Firm',v.cons===1],['Hard',v.cons===2]],pg:'41'},
+  border:{n:'Border',q:'Lower border؟',cue:v.bord?'الحافة مدورة وتخينة تحت صوابعك.':'إيدك بتزحلق على الحافة بسهولة.',o:[['Sharp',!v.bord],['Rounded',!!v.bord]],pg:'41'},
+  notch:{n:'Notch',q:'Notch؟',cue:'مشيت على الحافة كلها: مفيش notch.',o:[['Notch not felt',1],['Notch felt',0]],pg:'45'},
+  tender:{n:'Tenderness',q:'Tenderness؟ (بص على وش المريض)',cue:v.tender?'المريض كشّر وانت بتجس.':'وش المريض عادي ومفيش أي تعبير ألم.',o:[['Tender (facial expression of pain)',!!v.tender],['Not tender',!v.tender]],pg:'41',a:v.tender?'pain':'calm'},
+  pulse:{n:'Pulsation',q:'Pulsation؟',cue:v.pulse?'عملت bimanual: الكبد بينبض بين إيديك الاتنين.':'عملت bimanual: مفيش نبض بين إيديك.',o:[['True hepatic pulsation (e.g. tricuspid regurgitation)',!!v.pulse],['No pulsation',!v.pulse],['Transmitted aortic pulsation',0]],pg:'42'},
+  skin:{n:'Skin overlying',q:'الجلد اللي فوق الكبد؟',cue:'الجلد فوق الكبد شكله عادي، مفيش ورم أو احمرار أو scar.',o:[['Normal skin',1],['Oedematous, red and warm (abscess)',0]],pg:'41'},
+  hjr:{n:'Hepatojugular reflux',q:'Hepatojugular reflux؟',cue:v.hjr?'المريض على 45°، ضغطت على الكبد: الـ JVP طلع حوالي 5 cm وفضل طالع طول ما انت ضاغط.':'المريض على 45°، ضغطت على الكبد: الـ JVP طلع شوية ورجع نزل.',o:[['Positive: sustained rise, right-sided heart failure',!!v.hjr],['Normal: rise not sustained',!v.hjr],['Absent rise: Budd-Chiari or IVC obstruction',0]],pg:'43'}};
+ return keys.map(k=>{const c=C[k];return{t:'comment',k,w:null,nm:c.n,q:c.q,cue:c.cue,o:c.o.map(x=>[x[0],x[1]?1:0]),pg:c.pg,a:c.a||(k==='size'?'ruler':k==='hjr'?'hjr':'')}});
+}
+function spleenComments(v){
+ const huge=v.f>=9;
+ return[
+  {t:'comment',k:'site',q:'Site؟',cue:'الكتلة تحت الضلوع الشمال وبتكبر لتحت ولجوه.',o:[['Left hypochondrium',1],['Right hypochondrium',0],['Epigastrium',0]],pg:'21'},
+  {t:'comment',k:'size',a:'fingers',q:'Size؟ بص على صوابع المريض المرسومة.',cue:'قِس بصوابع المريض نفسه من حافة الضلوع.',o:[['2 fingers below the costal margin',v.f===2],['4 fingers below the costal margin',v.f===4],['Huge: crosses the umbilicus',huge],['Not palpable',0]].map(x=>[x[0],x[1]?1:0]),pg:'21–22'},
+  {t:'comment',k:'pole',q:'Lower pole؟',cue:'آخر الطحال من تحت.',o:[['Rounded',1],['Sharp',0]],pg:'22'},
+  {t:'comment',k:'cons',q:'Consistency؟',cue:v.cons?'ملمسه زي طرف مناخيرك.':'ملمسه زي شحمة ودنك.',o:[['Soft',v.cons?0:1],['Firm',v.cons?1:0],['Hard',0]],pg:'22'},
+  {t:'comment',k:'surface',q:'Surface؟',cue:'السطح ناعم تحت صوابعك.',o:[['Smooth',1],['Nodular',0]],pg:'21'},
+  {t:'comment',k:'notch',q:'Notch؟',cue:v.notch?'حاسس بشق على الحافة الأمامية.':'مش حاسس بأي شق على الحافة.',o:[['Notch felt on the anterior border',v.notch?1:0],['Notch not felt',v.notch?0:1],['Notch felt on the lower pole',0]],pg:'21–22'},
+  {t:'comment',k:'tender',a:v.tender?'pain':'calm',q:'Tenderness؟ (بص على وش المريض)',cue:v.tender?'المريض كشّر وانت بتجس.':'وش المريض عادي.',o:[['Tender',v.tender?1:0],['Not tender',v.tender?0:1]],pg:'21'}];
+}
+
+/* ---------- state ---------- */
+let cfg=LS.get('osce-cfg',{mode:'exam',timer:0});
+let run=null,cur=null,tick=null;
+const app=$('#app');
+
+/* ---------- scene drawing ---------- */
+/* ---------- patient scene (v3) ---------- */
+const R={rhyp:[108,192,57,62],epi:[165,192,90,62],lhyp:[255,192,57,62],rlum:[104,254,61,68],umb:[165,254,90,68],llum:[255,254,61,68],rif:[108,322,57,72],hypo:[165,322,90,72],lif:[255,322,57,72]};
+const RN={rhyp:'Rt hypochondrium',epi:'Epigastric',lhyp:'Lt hypochondrium',rlum:'Rt lumbar',umb:'Umbilical',llum:'Lt lumbar',rif:'Rt iliac fossa',hypo:'Hypogastric',lif:'Lt iliac fossa'};
+const RC=k=>{const[x,y,w,h]=R[k];return[x+w/2+(k[0]==='r'||k==='rhyp'?6:k[0]==='l'?-6:0),y+h/2]};
+const POS={right:[46,292,90],left:[374,292,-90],foot:[210,552,0],head:[210,6,180],crouch:[40,300,90]};
+const PERCX=[210,188,166,146,128],PERCY=300;
+const SK='#e8b896',SKD='#c48c66',SKL='#f6d2b4',DRS='#d9a27c',GOWN='#7fb3d1';
+const costalY=x=>188+Math.abs(210-x)*.75;
+const liverEdgeY=(x,cm)=>{const a=costalY(165)+cm*7.5,b=costalY(262)+cm*2.2;return a+(b-a)*(x-165)/97+.0009*(x-118)*(x-262)*-1};
+const SPB=[284,238],SPU=[-.762,.648];
+function spTip(f){return[SPB[0]+SPU[0]*f*12,SPB[1]+SPU[1]*f*12]}
+function rot(px,py,deg){const r=deg*Math.PI/180;return[px*Math.cos(r)-py*Math.sin(r),px*Math.sin(r)+py*Math.cos(r)]}
+function face(S){
+ if(S.pain)return`<path d="M196 50 l9 4 M224 50 l-9 4" stroke="#3a1a0a" stroke-width="2.6" stroke-linecap="round"/><path d="M197 58 q4 3 8 0 M215 58 q4 3 8 0" stroke="#2a1a10" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M200 74 q10 -7 20 0 q-10 4 -20 0" fill="#7a2a1a" stroke="#5a2a1a" stroke-width="1.6"/>`;
+ return`<path d="M195 50 q6 -3 11 0 M214 50 q6 -3 11 0" stroke="#3a2618" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="201" cy="57" rx="2.6" ry="2.9" fill="#2a1a10"/><ellipse cx="219" cy="57" rx="2.6" ry="2.9" fill="#2a1a10"/><path d="M210 59 q-3 7 0 9" stroke="#b07a58" stroke-width="1.6" fill="none"/><path d="M202 74 q8 4 16 0" stroke="#7a3a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}
+function hand(x,y,r,kind){
+ kind=kind||'flat';
+ if(kind==='edge')return`<g transform="translate(${x} ${y}) rotate(${r||0})"><rect x="-8" y="-84" width="16" height="168" rx="8" fill="#e3ad88" stroke="#9a6644" stroke-width="1.6"/><path d="M0 -76 v152" stroke="#c48c66" stroke-width="1.2"/><text x="0" y="96" text-anchor="middle" font-size="9" fill="#0b4b48" font-family="Cairo,sans-serif">patient's hand</text></g>`;
+ const st=`fill="${DRS}" stroke="#7a4a2a" stroke-width="1.5"`;
+ if(kind==='strike')return`<g transform="translate(${x} ${y}) rotate(${r||0})"><g class="strk"><rect x="-14" y="-10" width="28" height="26" rx="11" ${st}/><rect x="-5" y="-24" width="8" height="16" rx="4" ${st}/><path d="M-22 -30 l-6 -6 M0 -36 v-8 M22 -30 l6 -6" stroke="#ff5d3d" stroke-width="2.4" stroke-linecap="round"/></g><rect x="-15" y="14" width="30" height="11" rx="4" fill="#fff" stroke="#9db8b4"/></g>`;
+ const L=[25,28,26,21];
+ const f=[-12,-4,4,12].map((d,i)=>{const lift=kind==='plex'&&i!==1;return`<rect x="${d-3.9}" y="${-12-L[i]}" width="7.8" height="${L[i]+8}" rx="3.9" ${st} ${lift?'opacity=".55"':''}/>`}).join('');
+ return`<g transform="translate(${x} ${y}) rotate(${r||0})"><rect x="-26" y="-4" width="8.5" height="22" rx="4.2" transform="rotate(-30 -22 7)" ${st}/>${f}<rect x="-16.5" y="-13" width="33" height="31" rx="11" ${st}/><path d="M-9 -6 q9 4 18 0" stroke="#b07a58" stroke-width="1" fill="none"/><rect x="-17" y="16" width="34" height="12" rx="4" fill="#fff" stroke="#9db8b4" stroke-width="1.5"/></g>`}
+function doctor(p,hands){
+ const[x,y,r]=POS[p]||POS.right;const s=p==='crouch'?.84:1;
+ let h='';
+ const sh=[-34,34].map(dx=>{const[a,b]=rot(dx*s,0,r);return[x+a,y+b]});
+ (hands||[]).filter(k=>k[3]!=='edge').forEach(k=>{const[a,b]=rot(0,26,k[2]||0);const w=[k[0]+a,k[1]+b];const o=sh.slice().sort((A,B)=>Math.hypot(A[0]-w[0],A[1]-w[1])-Math.hypot(B[0]-w[0],B[1]-w[1]))[0];
+  h+=`<path d="M${o[0]} ${o[1]} L${w[0]} ${w[1]}" stroke="#9db8b4" stroke-width="18" stroke-linecap="round"/><path d="M${o[0]} ${o[1]} L${w[0]} ${w[1]}" stroke="#fbfdfd" stroke-width="15" stroke-linecap="round"/>`});
+ return`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse cx="0" cy="8" rx="50" ry="26" fill="#000" fill-opacity=".1"/><path d="M-46 14 Q-50 -10 -30 -16 L30 -16 Q50 -10 46 14 Q40 26 0 26 Q-40 26 -46 14 Z" fill="#fbfdfd" stroke="#9db8b4" stroke-width="2"/><path d="M-12 -16 L0 2 L12 -16" fill="#cfe3e0" stroke="#9db8b4" stroke-width="1.5"/><path d="M-16 -14 Q-24 12 0 16 Q24 12 16 -14" stroke="#24323a" stroke-width="3" fill="none"/><circle cx="16" cy="9" r="4.5" fill="#9aa8ae" stroke="#24323a" stroke-width="1.5"/><ellipse cx="-17" cy="0" rx="4" ry="5" fill="${DRS}"/><ellipse cx="17" cy="0" rx="4" ry="5" fill="${DRS}"/><circle cx="0" cy="0" r="16" fill="#3b2a20"/><path d="M-6 -12 Q0 -4 -2 10" stroke="#5a4232" stroke-width="2" fill="none"/></g>`+h}
+function bubble(x,y,txt,tx,ty,rtl,col){
+ const w=Math.min(200,14+txt.length*(rtl?6.6:6.2)),hh=30;
+ return`<g class="pop"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="12" fill="#ffffff" stroke="${col}" stroke-width="1.6"/><path d="M${x+(tx<x+w/2?14:w-28)} ${y+hh-1} L${tx} ${ty} L${x+(tx<x+w/2?28:w-14)} ${y+hh-1}" fill="#ffffff" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/><rect x="${x+12}" y="${y+hh-4}" width="${w-24}" height="5" fill="#fff"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="12.5" fill="#0b2523" font-family="Cairo,sans-serif" ${rtl?'direction="rtl"':''}>${esc(txt)}</text></g>`}
+function drawScene(S){
+ const d=S.distend||0,fb=d*13,uy=S.umb==='ever'?316:300,exp=S.gown===false;
+ let h=`<svg id="sv" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" class="${S.tap?'tap':''}" role="img" aria-label="Patient lying supine on an examination bed">
+ <defs><pattern id="tl" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#dde7e5"/><path d="M42 0 V42 H0" stroke="#cbd9d6" stroke-width="1.5" fill="none"/></pattern>
+ <pattern id="gp" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${GOWN}"/><circle cx="4" cy="4" r="1.6" fill="#5d96b6"/><circle cx="11" cy="11" r="1.6" fill="#a9cfe3"/></pattern>
+ <linearGradient id="sht" x1="0" x2="1"><stop offset="0" stop-color="#e9f1f0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e2ecea"/></linearGradient>
+ <linearGradient id="blk" x1="0" x2="1"><stop offset="0" stop-color="#7ea9c3"/><stop offset=".5" stop-color="#9cc3d8"/><stop offset="1" stop-color="#76a1bb"/></linearGradient>
+ <radialGradient id="bel" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#ffe3cc"/><stop offset=".55" stop-color="${SK}" stop-opacity=".0"/><stop offset="1" stop-color="#b9805c" stop-opacity=".55"/></radialGradient>
+ <radialGradient id="lmp" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+ <rect width="420" height="560" fill="url(#tl)"/><rect width="420" height="560" fill="url(#lmp)"/>
+ <g><rect x="348" y="452" width="62" height="92" rx="8" fill="#b8c8c6" stroke="#8fa6a3"/><rect x="354" y="458" width="50" height="34" rx="4" fill="#e9f1f0"/><rect x="358" y="462" width="22" height="14" rx="2" fill="#7fb3d1"/><circle cx="392" cy="474" r="9" fill="#fff8d8" stroke="#a08a3a"/><path d="M392 474 l5 -3" stroke="#a08a3a"/><rect x="354" y="500" width="50" height="38" rx="4" fill="#d3dfdd"/></g>
+ <rect x="100" y="18" width="236" height="534" rx="22" fill="#000" fill-opacity=".14"/>
+ <rect x="92" y="10" width="236" height="534" rx="22" fill="#8fa6a3"/><rect x="96" y="14" width="228" height="526" rx="19" fill="url(#sht)"/>
+ <rect x="146" y="20" width="128" height="64" rx="28" fill="#ffffff" stroke="#c7d8d5" stroke-width="1.5"/><path d="M160 34 q50 -10 100 0" stroke="#e3ecea" stroke-width="3" fill="none"/>`;
+ // legs under the blanket
+ const lf=S.legs==='flex';
+ h+=lf?`<path d="M118 404 L302 404 L306 500 Q210 512 114 500 Z" fill="url(#blk)"/><ellipse cx="172" cy="440" rx="30" ry="20" fill="#b7d6e6"/><ellipse cx="248" cy="440" rx="30" ry="20" fill="#b7d6e6"/><path d="M150 470 q22 10 44 0 M226 470 q22 10 44 0" stroke="#6a96b0" stroke-width="2" fill="none"/><ellipse cx="180" cy="504" rx="22" ry="10" fill="#6a96b0"/><ellipse cx="240" cy="504" rx="22" ry="10" fill="#6a96b0"/>`
+  :`<path d="M118 404 L302 404 L308 532 Q210 544 112 532 Z" fill="url(#blk)"/><path d="M170 420 v100 M250 420 v100" stroke="#6a96b0" stroke-width="2.2" opacity=".6"/><path d="M140 460 q30 8 60 0 M220 480 q30 8 60 0" stroke="#b7d6e6" stroke-width="2" fill="none"/><ellipse cx="176" cy="528" rx="20" ry="10" fill="#6a96b0"/><ellipse cx="244" cy="528" rx="20" ry="10" fill="#6a96b0"/>`;
+ // whole patient (rolls for shifting dullness)
+ h+=`<g id="pt" ${S.roll?'transform="translate(24 0) scale(.88 1)"':''}>`;
+ // arms
+ const arm=(pts,w)=>`<path d="${pts}" stroke="${SKD}" stroke-width="${w+3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pts}" stroke="${SK}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const phand=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="10" ry="13" fill="${SK}" stroke="${SKD}" stroke-width="1.4"/>${[-6,-2,2,6].map(dd=>`<rect x="${dd-2}" y="6" width="4.2" height="13" rx="2.1" fill="${SK}" stroke="${SKD}" stroke-width="1"/>`).join('')}</g>`;
+ if(S.arms==='side')h+=arm('M118 128 L106 238 L104 348',20)+arm('M302 128 L314 238 L316 348',20)+phand(104,364,0)+phand(316,364,0);
+ h+=`<g id="trk">`;
+ // torso
+ h+=`<path d="M198 96 Q160 100 122 116 Q110 124 113 152 L120 232 Q${121-fb} 300 ${118-fb*.5} 362 Q116 396 126 414 L294 414 Q304 396 ${302+fb*.5} 362 Q${299+fb} 300 300 232 L307 152 Q310 124 298 116 Q260 100 222 96 Z" fill="${SK}" stroke="${SKD}" stroke-width="1.6"/>`;
+ h+=`<path d="M128 120 Q170 112 205 112 Q190 150 140 160 Z" fill="${SKL}" opacity=".35"/>`;
+ h+=`<path d="M146 116 Q176 124 204 114 M274 116 Q244 124 216 114" stroke="#c48c66" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ h+=`<path d="M136 170 Q170 186 202 172 M284 170 Q250 186 218 172" stroke="#c99472" stroke-width="1.8" fill="none" opacity=".8"/>`;
+ h+=`<circle cx="172" cy="162" r="7" fill="#c99472" opacity=".6"/><circle cx="172" cy="162" r="3" fill="#9a5a3a"/><circle cx="248" cy="162" r="7" fill="#c99472" opacity=".6"/><circle cx="248" cy="162" r="3" fill="#9a5a3a"/>`;
+ h+=`<ellipse cx="210" cy="${306+d*4}" rx="${76+d*22}" ry="${92+d*8}" fill="url(#bel)" opacity="${.45+d*.4}"/>`;
+ if(d>1)h+=`<path d="M176 262 q20 -16 46 -12" stroke="#fff6ee" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>`;
+ h+=`<path d="M210 186 Q178 206 152 234 Q138 248 121 254 M210 186 Q242 206 268 234 Q282 248 299 254" stroke="#b07a58" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M206 182 L210 194 L214 182" fill="#d9a07e" stroke="#b07a58" stroke-width="1.4"/>`;
+ h+=`<path d="M210 196 V${uy-10} M210 ${uy+12} V392" stroke="#c99472" stroke-width="1.3" opacity=".55"/>`;
+ h+=`<ellipse cx="140" cy="366" rx="7" ry="5" fill="#d9a07e"/><ellipse cx="280" cy="366" rx="7" ry="5" fill="#d9a07e"/><path d="M142 372 Q168 392 198 404 M278 372 Q252 392 222 404" stroke="#b07a58" stroke-width="1.8" fill="none" opacity=".75"/>`;
+ // organs (move down with inspiration)
+ h+=`<g id="org">`;
+ if(S.liver&&(S.felt||S.reveal||S.ruler)){const cm=S.liver,pts=[];for(let x=118;x<=262;x+=8)pts.push(x+' '+liverEdgeY(x,cm).toFixed(1));
+  h+=`<path d="M118 ${costalY(118)} L${pts.join(' L')} L262 ${costalY(262)} Q210 170 118 ${costalY(118)} Z" fill="#8a2a2a" fill-opacity="${S.reveal?.2:.11}" stroke="none"/><path d="M${pts.join(' L')}" stroke="#8a2a2a" stroke-width="3.2" fill="none" ${S.reveal?'':'stroke-dasharray="7 5"'} stroke-linecap="round"/>`}
+ if(S.spleen&&(S.felt||S.reveal||S.fingers)){const f=S.spleen,[tx,ty]=spTip(f),nx=-SPU[1],ny=SPU[0],w=14;
+  const b1=[SPB[0]+nx*w,SPB[1]+ny*w],b2=[SPB[0]-nx*w,SPB[1]-ny*w];
+  const nm=S.reveal&&S.notch?(()=>{const m=[SPB[0]+SPU[0]*f*6+nx*w,SPB[1]+SPU[1]*f*6+ny*w];return` L${m[0]+SPU[0]*-5} ${m[1]+SPU[1]*-5} L${m[0]-nx*7} ${m[1]-ny*7} L${m[0]+SPU[0]*5} ${m[1]+SPU[1]*5}`})():'';
+  h+=`<path d="M${b1[0]} ${b1[1]}${nm} L${tx+nx*w*.8} ${ty+ny*w*.8} Q${tx+SPU[0]*16} ${ty+SPU[1]*16} ${tx-nx*w*.8} ${ty-ny*w*.8} L${b2[0]} ${b2[1]} Z" fill="#7a3060" fill-opacity="${S.reveal?.28:.15}" stroke="#7a3060" stroke-width="3" ${S.reveal?'':'stroke-dasharray="7 5"'} stroke-linejoin="round"/>`;
+  if(S.fingers){for(let i=0;i<Math.min(f,9);i++){const cx=SPB[0]+SPU[0]*(i*12+6)+nx*26,cy=SPB[1]+SPU[1]*(i*12+6)+ny*26;h+=`<rect x="${cx-15}" y="${cy-5.5}" width="30" height="11" rx="5.5" fill="${SK}" stroke="#7a4a2a" transform="rotate(${Math.atan2(SPU[1],SPU[0])*180/Math.PI+90} ${cx} ${cy})"/>`}}}
+ h+=`</g>`;
+ if(S.striae)h+=[[136,312],[140,330],[146,348],[284,312],[280,330],[274,348]].map(([x,y])=>`<path d="M${x-8} ${y} q8 -5 16 0" stroke="#fff6ee" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join('');
+ if(S.veins)h+=[[0,-1],[.8,-.6],[-.8,-.6],[1,.15],[-1,.15],[.6,.8],[-.6,.8]].map(([a,b])=>`<path d="M${210+a*13} ${uy+b*13} c${a*10+b*9} ${b*10-a*9} ${a*14-b*8} ${b*14+a*8} ${a*24} ${b*24} s${a*12+b*6} ${b*12-a*6} ${a*22} ${b*22}" stroke="#5b6fb0" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>`).join('');
+ h+=S.umb==='ever'?`<circle cx="210" cy="${uy}" r="8.5" fill="#e7b18c" stroke="#a46a48" stroke-width="2"/><circle cx="207" cy="${uy-3}" r="2.6" fill="#fff6"/>`:`<ellipse cx="210" cy="${uy}" rx="4" ry="6" fill="#a86a48"/><path d="M207 ${uy-4} q3 6 6 0" stroke="#6a3a22" stroke-width="1.6" fill="none"/>`;
+ if(S.hair==='scanty')h+=[[198,396],[204,393],[210,392],[216,393],[222,396],[192,399],[228,399]].map(([x,y])=>`<path d="M${x} ${y} l1.5 -5" stroke="#3a2618" stroke-width="1.5" stroke-linecap="round"/>`).join('');
+ if(S.mcl)h+=`<path d="M165 112 V412" stroke="#0b6b66" stroke-dasharray="6 5" stroke-width="2"/><text x="168" y="124" font-size="11" font-weight="700" fill="#0b6b66" font-family="Cairo,sans-serif">MCL</text>`;
+ if(S.liver&&S.ruler){const y0=costalY(165);h+=`<g><rect x="168" y="${y0-4}" width="20" height="74" rx="3" fill="#fff8d8" stroke="#a08a3a"/>`;for(let i=0;i<=9;i++)h+=`<path d="M168 ${y0+i*7.5}h${i%2?6:10}" stroke="#6a5a20" stroke-width="1.4"/>`+(i%2===0?`<text x="181" y="${y0+i*7.5+3.5}" font-size="8" fill="#6a5a20" font-family="Cairo,sans-serif">${i}</text>`:'');h+=`</g>`}
+ // gown or sheet
+ if(S.gown!==false)h+=`<path d="M136 106 Q172 98 198 98 L210 124 L222 98 Q248 98 284 106 Q306 118 306 150 L300 232 Q${300+fb} 300 ${302+fb*.5} 362 Q304 396 296 416 L124 416 Q116 396 ${118-fb*.5} 362 Q${120-fb} 300 120 232 L114 150 Q114 118 136 106 Z" fill="url(#gp)" stroke="#5d96b6" stroke-width="1.6"/><path d="M150 210 q60 14 120 0 M146 300 q64 14 128 0" stroke="#5d96b6" stroke-width="1.6" fill="none" opacity=".6"/>`;
+ else h+=`<path d="M124 396 Q210 410 296 396 L300 426 Q210 436 120 426 Z" fill="#ffffff" stroke="#c7d8d5" stroke-width="1.5"/><path d="M140 410 q30 6 60 2 M222 412 q30 4 60 -2" stroke="#dfe9e7" stroke-width="2" fill="none"/><path d="M122 118 Q170 104 198 104 L222 104 Q250 104 298 118 L304 146 Q210 134 116 146 Z" fill="url(#gp)" stroke="#5d96b6" stroke-width="1.5"/>`;
+ h+=`</g>`;// trk
+ if(S.arms!=='side')h+=arm('M118 128 L126 196 L198 178',20)+arm('M302 128 L294 196 L222 178',20)+(S.gown!==false?`<path d="M118 128 L122 166" stroke="#5d96b6" stroke-width="24" stroke-linecap="round"/><path d="M302 128 L298 166" stroke="#5d96b6" stroke-width="24" stroke-linecap="round"/>`:'')+phand(204,176,-80)+phand(216,180,80);
+ else if(S.gown!==false)h+=`<path d="M118 128 L114 168" stroke="#5d96b6" stroke-width="24" stroke-linecap="round"/><path d="M302 128 L306 168" stroke="#5d96b6" stroke-width="24" stroke-linecap="round"/>`;
+ // head
+ h+=`<rect x="199" y="80" width="22" height="24" fill="${SK}"/><ellipse cx="182" cy="60" rx="5" ry="8" fill="${SK}" stroke="${SKD}"/><ellipse cx="238" cy="60" rx="5" ry="8" fill="${SK}" stroke="${SKD}"/><ellipse cx="210" cy="60" rx="27" ry="30" fill="${SK}" stroke="${SKD}" stroke-width="1.5"/><path d="M183 52 Q184 26 210 26 Q236 26 237 52 Q232 38 210 37 Q188 38 183 52 Z" fill="#2f2118"/>${face(S)}`;
+ // regions & percussion row
+ if(S.tap||S.labels)for(const k in R){const[x,y,w,hh]=R[k];h+=`<rect class="rg" fill="transparent" data-r="${k}" x="${x}" y="${y}" width="${w}" height="${hh}"/>`+(S.labels?`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="#0b6b66" stroke-opacity=".6" stroke-dasharray="3 4" pointer-events="none"/><text x="${x+w/2}" y="${y+hh/2+4}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0b4b48" font-family="Cairo,sans-serif" pointer-events="none">${RN[k]}</text>`:'')}
+ if(S.row)PERCX.forEach((x,i)=>{const m=(S.marks||{})[i];h+=`<circle class="${S.perc?'pc':''}" data-p="${i}" cx="${x}" cy="${PERCY}" r="10" fill="${m==='D'?'#8a5a3a':'#ffffff'}" fill-opacity="${m?1:.45}" stroke="#0b6b66" stroke-width="2" style="cursor:${S.perc?'pointer':'default'}"/>`+(m?`<text x="${x}" y="${PERCY+4}" text-anchor="middle" font-size="10" font-weight="700" fill="${m==='D'?'#fff':'#0b6b66'}" font-family="Cairo,sans-serif" pointer-events="none">${m}</text>`:'')});
+ if(S.midhand)h+='<g pointer-events="none">'+hand(210,292,0,'edge')+'</g>';
+ h+=`</g>`;// pt
+ if(S.wave){const dir=S.wave<0?-1:1;h+=`<g class="wave" pointer-events="none" style="--dx:${dir*120}px">${[0,1,2].map(i=>`<path d="M${210-dir*60} 250 q${dir*14} 50 0 100" stroke="#ff5d3d" stroke-width="3" fill="none" stroke-linecap="round" style="animation-delay:${i*.25}s"/>`).join('')}</g>`}
+ h+='<g pointer-events="none">';
+ if(S.trail&&S.trail.length>1){h+=`<polyline points="${S.trail.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ff5d3d" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round"/>`;const[a,b]=S.trail.slice(-2);const an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;h+=`<path d="M0 -7 L12 0 L0 7 Z" fill="#ff5d3d" transform="translate(${b[0]} ${b[1]}) rotate(${an})"/>`+S.trail.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#ff5d3d"/>`).join('')}
+ h+=doctor(S.pos||'right',S.hands);
+ (S.hands||[]).forEach(p=>{if(p[3]!=='edge')h+=hand(p[0],p[1],p[2],p[3])});
+ if(S.speech){const[px,py]=POS[S.pos||'right'];h+=bubble(6,py-118,S.speech,px+8,py-26,0,'#0b6b66')}
+ if(S.pts)h+='<g id="ptb">'+bubble(244,8,S.pts,234,46,1,'#c48c66')+'</g>';
+ h+='</g>';
+ return h+'</svg>';
+}
+/* breathing: the trunk rises, and the liver or spleen moves down on inspiration */
+const BR={t0:0,deep:0,on:0};
+function breathPhase(){if(window.__BREATH!==undefined)return window.__BREATH;const P=BR.deep?5200:4200;return((performance.now()-BR.t0)%P)/P}
+function breathB(){const p=breathPhase();return p<.42?Math.sin(p/.42*Math.PI/2):Math.cos((p-.42)/.58*Math.PI/2)}
+function inspiring(){return breathPhase()<.42}
+function breathLoop(){
+ if(BR.on)return;BR.on=1;BR.t0=performance.now();
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const f=()=>{const b=breathB(),A=BR.deep?.026:.012;
+  document.querySelectorAll('#trk').forEach(g=>{if(!reduce)g.setAttribute('transform',`translate(210 300) scale(${1+A*b} ${1+A*b*.45}) translate(-210 -300)`)});
+  document.querySelectorAll('#org').forEach(g=>g.setAttribute('transform',`translate(${(BR.sp?-4:0)*b} ${(BR.deep?8:3)*b})`));
+  if(BR.tick)BR.tick(b);
+  requestAnimationFrame(f)};
+ if(window.requestAnimationFrame)requestAnimationFrame(f);
+}
+const examinerSVG=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#0b6b66"/><path d="M10 58 q20 -26 40 0" fill="#fff"/><path d="M26 40 l4 12 l4 -12" fill="#ff5d3d"/><circle cx="30" cy="24" r="11" fill="#d9a07a"/><path d="M19 22 q11 -14 22 0 q-2 -10 -11 -10 q-9 0 -11 10" fill="#2a2a2a"/><rect x="22" y="22" width="16" height="5" rx="2" fill="none" stroke="#222" stroke-width="1.4"/></svg>`;
+
+/* ---------- v4: hand paths, breathing, voice, bells ---------- */
+function onScn(e){if(cur&&cur.onScn)cur.onScn(e)}
+function regionHand(id,kind,rr){const[x,y,w,hh]=R[id];return[x+w/2,y+hh/2+18,rr||0,kind||'flat']}
+function percHands(p,orient){const cx=PERCX[p],cy=PERCY;return orient==='perp'?[[cx-26,cy+4,90,'plex'],[cx+2,cy-34,180,'strike']]:[[cx+4,cy+22,0,'plex'],[cx-36,cy-4,90,'strike']]}
+/* path along a polyline: point and direction at arc length s */
+function plen(P){let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L}
+function pat(P,s){let i=1;for(;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(s<=l||i===P.length-1){const t=s/l;const dx=(P[i][0]-P[i-1][0])/l,dy=(P[i][1]-P[i-1][1])/l;return[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t,dx,dy]}s-=l}}
+function pproj(P,q){let best=[1e9,0],acc=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);let t=((q[0]-a[0])*(b[0]-a[0])+(q[1]-a[1])*(b[1]-a[1]))/l/l;t=Math.max(0,Math.min(1,t));const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,dd=Math.hypot(q[0]-x,q[1]-y);if(dd<best[0])best=[dd,acc+t*l];acc+=l}return best[1]}
+function handAt(P,sTip){const[fx,fy,dx,dy]=pat(P,Math.max(0,sTip));const px=fx-dx*38,py=fy-dy*38;return[px,py,Math.atan2(dx,-dy)*180/Math.PI,'flat']}
+function rPath(st,box){
+ cur.sc.tap=true;const taps=[];
+ const start=RC('rif');
+ box.innerHTML=`<div class="q">${esc(st.q)}</div><p class="hint">إيدك على الـ right iliac fossa. اضغط على مناطق البطن اللي إيدك هتعدي عليها، بالترتيب.</p><div class="row"><button class="btn" id="pdone" disabled>كده وصلت</button><button class="btn ghost" id="pund" disabled>امسح آخر واحدة</button></div>`;
+ const draw=()=>{const pts=[start].concat(taps.map(RC));cur.sc.trail=pts;const a=pts[pts.length-2]||start,b=pts[pts.length-1];const ang=taps.length?Math.atan2(b[0]-a[0],-(b[1]-a[1]))*180/Math.PI:0;cur.sc.hands=[[b[0],b[1]+16,ang,'flat']];$('#pdone').disabled=!taps.length;$('#pund').disabled=!taps.length;scene()};
+ cur.onScn=e=>{const r=e.target.closest&&e.target.closest('[data-r]');if(!r||!cur.sc.tap)return;const id=r.dataset.r;if(taps[taps.length-1]===id||taps.length>=5)return;taps.push(id);draw()};
+ $('#pund').onclick=()=>{taps.pop();draw()};
+ $('#pdone').onclick=()=>{
+  cur.sc.tap=false;cur.onScn=null;
+  const ok=taps[taps.length-1]===st.end&&taps.every(t=>st.allow.includes(t))&&(st.need||[]).every(n=>taps.includes(n));
+  if(ok)addGot(st.k,st.w);else{cur.miss.push({k:st.k,t:st.right,pg:st.pg});cur.errs.push({t:'Path: '+['rif'].concat(taps).map(k=>RN[k]).join(' → '),why:(taps.find(t=>st.bad&&st.bad[t])&&st.bad[taps.find(t=>st.bad[t])])||st.why,pg:st.pg})}
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  scene();
+  if(cfg.mode==='train')fbBox(box,ok,ok?'صح: <span class="en">'+esc(st.right)+'</span>':`الصح: <span class="en">${esc(st.right)}</span>${pgT(st.pg)}`);
+  else setTimeout(nx(),500);
+ };
+ draw();
+}
+function rBreath(st,box){
+ const S=cur.sc;S.trail=null;S.felt=false;BR.deep=1;BR.sp=st.organ==='spleen'?1:0;
+ let P,edge;
+ if(st.organ==='spleen'){P=[[136,372],RC('umb'),[292,226]];edge=pproj(P,spTip(cur.v.f))}
+ else{const x=st.x||148;P=[[x,384],[x,costalY(x)+2]];edge=pproj(P,[x,liverEdgeY(x,cur.v.cm)])}
+ let tip=38,moved=0,bad=0,felt=false,done=false;
+ const near=()=>tip>=edge-9;
+ const place=()=>{S.hands=[handAt(P,tip)]};
+ place();
+ box.innerHTML=`<div class="q">${esc(st.q)}</div><p class="hint">المريض بياخد نفس عميق ويطلّعه وانت حاطط إيدك. قدّم إيدك بالزرار، وراقب نفسه. لما تحس بالحافة اضغط "حسيت بالحافة".</p>
+ <div class="brh" aria-live="polite"><span class="lb">نفس المريض:</span><span class="bt"><i id="bbar"></i></span><b id="bph">زفير</b></div>
+ <div class="row"><button class="btn" id="adv">قدّم إيدك</button><button class="btn sec" id="felt">حسيت بالحافة</button></div>`;
+ const feel=()=>{if(!felt&&near()&&inspiring()){felt=true;S.felt=true;scene();cap(st.organ==='spleen'?'طرف الطحال نزل وخبط في صوابعك مع النفس':'حافة الكبد نزلت وخبطت في صوابعك مع النفس')}};
+ BR.tick=b=>{const bb=$('#bbar'),ph=$('#bph');if(!bb){BR.tick=null;return}bb.style.width=Math.round(b*100)+'%';const ins=inspiring();ph.textContent=ins?'شهيق':'زفير';ph.className=ins?'in':'';if(!done)feel()};
+ $('#adv').onclick=()=>{
+  if(done)return;
+  if(tip>=edge+2){cap('إيدك على الحافة، مفيش داعي تتقدم أكتر');return}
+  const ins=inspiring();moved++;
+  if(ins){bad++;cap('حركت إيدك والمريض بياخد نفس');if(cfg.mode==='train')$('#bph').classList.add('warn')}else cap('');
+  tip=Math.min(tip+22,edge+2);place();scene();feel();
+ };
+ $('#felt').onclick=()=>{
+  if(done)return;
+  if(!near()){cap('لسه محستش بحاجة تحت صوابعك');return}
+  done=true;felt=true;S.felt=true;BR.deep=0;BR.tick=null;
+  const ok=!bad;
+  if(ok)addGot(st.k,st.w);else{cur.miss.push({k:st.k,t:st.right,pg:st.pg});cur.errs.push({t:'Moved the hand while the patient was breathing in ('+bad+(bad>1?' times':' time')+')',why:st.why,pg:st.pg})}
+  box.querySelectorAll('.row button').forEach(b=>b.disabled=true);
+  scene();cap(st.organ==='spleen'?'حسيت بطرف الطحال':'حسيت بحافة الكبد');
+  if(cfg.mode==='train')fbBox(box,ok,ok?'صح: إيدك ثابتة في الشهيق وبتتقدم في الزفير.':`حركت إيدك ${bad} مرة والمريض بياخد نفس.<br><span class="en">${esc(st.why)}</span>${pgT(st.pg)}`);
+  else setTimeout(nx(),700);
+ };
+}
+/* read-aloud */
+function speak(t,lang){if(!cfg.voice||!t)return;if(cfg.talk&&(DG.ok()||TALK.t&&!TALK.noVoice)){talkVoice(t,lang==='en-GB'?'en':'pt');return}if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang==='ar-EG'?.95:.92;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(lang.slice(0,2))&&(lang==='en-GB'?/GB/.test(x.lang):1));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function voiceBtn(){return`<button id="vo" aria-pressed="${!!cfg.voice}" title="صوت الممتحن والمريض">${cfg.voice?'الصوت شغال':'الصوت مقفول'}</button>`}
+function bindVoice(){const b=$('#vo');if(!b)return;b.onclick=()=>{cfg.voice=!cfg.voice;LS.set('osce-cfg',cfg);b.textContent=cfg.voice?'الصوت شغال':'الصوت مقفول';b.setAttribute('aria-pressed',cfg.voice);if(!cfg.voice&&window.speechSynthesis)speechSynthesis.cancel();else{const s=$('#say');if(s)speak(s.textContent,'en-GB')}}}
+/* bell */
+function bell(n){try{if(!ACX.ctx)ACX.ctx=new (window.AudioContext||window.webkitAudioContext)();const c=ACX.ctx;for(let k=0;k<(n||1);k++){const t0=c.currentTime+k*.55;[[880,.35],[1320,.18],[2200,.07]].forEach(([f,a])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(a,t0);g.gain.exponentialRampToValueAtTime(.0005,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}}catch(e){}}
+/* history and charts */
+function stHist(id){return(LS.get('osce-st',{})[id]||[])}
+function pushHist(r){const h=LS.get('osce-st',{});(h[r.id]=h[r.id]||[]).push({at:Date.now(),p:Math.round(r.got/r.max*100)});h[r.id]=h[r.id].slice(-12);LS.set('osce-st',h)}
+function donut(r){const C=2*Math.PI*44,a=r.off/r.max,b=r.ext/r.max;
+ return`<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${fmt(r.got)} من ${fmt(r.max)}"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="60" cy="60" r="44" fill="none" stroke="var(--teal)" stroke-width="14" stroke-dasharray="${a*C} ${C}" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="var(--acc)" stroke-width="14" stroke-dasharray="${b*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${Math.round(r.got/r.max*100)}%</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${fmt(r.got)}/${fmt(r.max)}</text></svg>`}
+function spark(h){if(h.length<2)return'';const W=220,H=56,xs=i=>8+i*(W-16)/(h.length-1),ys=p=>H-8-p/100*(H-16);
+ return`<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="درجاتك في آخر ${h.length} محاولات"><line x1="8" x2="${W-8}" y1="${ys(80)}" y2="${ys(80)}" stroke="var(--line)" stroke-dasharray="3 4"/><polyline points="${h.map((x,i)=>xs(i)+','+ys(x.p)).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>${h.map((x,i)=>`<circle cx="${xs(i)}" cy="${ys(x.p)}" r="${i===h.length-1?4:2.5}" fill="${i===h.length-1?'var(--acc)':'var(--teal)'}"/>`).join('')}</svg>`}
+function histLine(id){const h=stHist(id);if(!h.length)return'';const best=Math.max(...h.map(x=>x.p)),last=h[h.length-1].p;return`<span class="hl">آخر مرة ${last}% · أحسن ${best}% · ${h.length===1?'محاولة واحدة':h.length===2?'محاولتين':h.length<=10?h.length+' محاولات':h.length+' محاولة'}</span>`}
+/* retry only the weak steps */
+const DEPS={flick:['flat'],rep:['reveal'],rec:['reveal']};
+function onlyFilter(steps,only){const keep=new Set(only);
+ return steps.filter((st,i)=>{const k=st.k||(st.t==='perc'?'perc':st.t==='points'?'points':st.t==='reveal'?'reveal':st.t);
+  if(st.t==='reveal')return keep.has('rec')||keep.has('rep');
+  return keep.has(k)})}
+
+/* ---------- home ---------- */
+function home(){
+ stopTimer();BR.deep=0;BR.sp=0;BR.tick=null;talkStop();dgCloseAll();TALK.tgt=null;if(TALK.ac)try{TALK.ac.abort()}catch(e){}
+ const hist=LS.get('osce-hist',[]);
+ const last=hist.slice(-1)[0];
+ const sv=LS.get('osce-run',null);const canResume=sv&&sv.queue&&sv.idx<sv.queue.length-1;
+ app.innerHTML=`<section class="band hero"><div class="wrap"><div>
+ <h1>امتحان أوسكي التروبيكال</h1>
+ <p>واقف قدام المريض والممتحن بيطلب منك. تختار اللي هتعمله، تدوس على بطن المريض مكان ما هتحط إيدك، تعلّق على الـ findings، وترد على سؤال الممتحن. في الآخر تاخد درجتك على التشيك ليست ونقط قوتك وضعفك والصفحات اللي ترجعلها.</p>
+ <div class="set"><label for="md">الوضع <select id="md"><option value="exam">امتحان (من غير تصحيح لحد الآخر)</option><option value="train">تدريب (تصحيح بعد كل خطوة)</option></select></label>
+ <label for="vc">الصوت <select id="vc"><option value="0">مقفول</option><option value="1">الممتحن والمريض بيتكلموا</option></select></label>
+ <label for="tmr">التايمر <select id="tmr"><option value="0">من غير تايمر</option><option value="5">5 دقايق للمحطة</option><option value="7">7 دقايق للمحطة</option><option value="10">10 دقايق للمحطة</option></select></label>
+ <label for="tk">طريقة الإجابة <select id="tk"><option value="0">بالضغط على الاختيارات</option><option value="1">بالكلام مع المريض والممتحن</option></select></label></div><p class="note" id="tknote" style="color:#e8f7f5" role="status"></p>${dgPanel()}
+ <div class="row" style="margin-top:14px"><button class="btn" id="all">ابدأ الامتحان كامل (6 محطات)</button><button class="btn sec" id="viva">بنك أسئلة الممتحن</button>${canResume?`<button class="btn ghost" id="res" style="color:#fff;border-color:#fff">كمّل الامتحان الكامل (خلصت ${sv.idx+1} من ${sv.queue.length})</button>`:''}</div>
+ ${last?`<p class="note" style="color:#cdeeea;margin-top:12px">آخر امتحان كامل: ${fmt(last.got)} من ${last.max} (${Math.round(last.got/last.max*100)}%)</p>`:''}
+ </div>${drawScene({distend:1,umb:'ever',gown:false,arms:'side',veins:1,striae:1,hair:'scanty',pos:'right',speech:'Inspect the abdomen'})}</div></section>
+ <section class="band"><div class="wrap"><h2>المحطات</h2><div class="stations">${ST.map((s,i)=>`<div class="st"><span class="code en">${esc(s.code)}</span><span class="nm en">${esc(s.name)}</span><small>${esc(s.ar)} · صفحات ${s.pages}</small>
+ <span>${s.official?'<span class="tag">تشيك ليست الملف · 10 درجات</span>':'<span class="tag u">مفيش تشيك ليست في الملف: متجمعة من خطوات الكتاب</span>'}</span><span class="vids">${vlinks(s.id)}</span>${histLine(s.id)}<button class="btn" data-s="${i}">ادخل المحطة</button></div>`).join('')}</div></div></section>
+ <section class="band" style="background:var(--teal2)"><div class="wrap"><h2>المحطة ماشية إزاي</h2><div class="flow">
+ <div><b>الممتحن بيطلب</b>جملة الطلب بالإنجليزي زي الامتحان، وتحتها معناها.</div>
+ <div><b>ترتيب الخطوات</b>ترتّب خطوات المحطة زي الفيديو قبل ما تبدأ. كل خطوة في غير مكانها بتخصم نص درجة.</div>
+ <div><b>الـ approach</b>تختار الخطوات قبل الفحص (تعريف، شرح، exposure، وضع المريض). الغلط في الاختيارات بيظهر في التقرير.</div>
+ <div><b>التكنيك</b>تدوس على بطن المريض مكان ما هتبدأ، تقرع وتسمع resonant أو dull، وتقلّب المريض.</div>
+ <div><b>التعليق</b>بتوصف اللي شايفه أو حاسس بيه، وانت تختار الكلمة الصح زي ما الكتاب كاتبها.</div>
+ <div><b>تكملة الفحص والملخص</b>الخطوات اللي الناس بتنساها (bimanual، Traube's، الـ cough impulse...) وبعدين تقول الـ findings للممتحن في جملة واحدة.</div>
+ <div><b>بالكلام</b>لو اخترت "بالكلام": بتكلّم المريض بالمصري قبل الفحص وفي الآخر، وبتقول الملخص وبترد على أسئلة الممتحن بصوتك. Claude بيسمعك ويرد بصوت المريض أو الممتحن (مصري وإنجليزي)، والدرجة على اللي قلته فعلًا.</div>
+ <div><b>سؤال الممتحن</b>سؤال عليه درجة من التشيك ليست، وبعده سؤالين متابعة، كلهم من أسئلة السنين اللي فاتت في الملف.</div>
+ <div><b>التقرير</b>درجة كل بند من التشيك ليست، نقط القوة والضعف، وأرقام الصفحات.</div></div>
+ <p class="note" style="margin-top:14px">كل الخطوات والإجابات والدرجات من ملف Tropical OSCE. الملف مفيهوش وقت للمحطة، فالتايمر اختياري. محطة الطحال ملهاش تشيك ليست في الملف، فدرجاتها توزيع تدريبي من خطوات الكتاب صفحة 19–22. في الـ 12 point في فحص النظر: ربع درجة إنك تفتكر النقطة وربع إنك توصفها صح. ترتيب الخطوات مأخوذ من الفيديوهات الستة اللي اتبعتت في الجروب. الدرجة فيها جزئين: التشيك ليست من الملف (10)، والإضافات (5) من الفيديوهات والملف. لما الفيديو والملف يختلفوا، الاتنين ظاهرين في التقرير ومكتوب التشيك ليست بتحسب على أنهي.</p></div></section>`;
+ dgPanelWire();$('#tk').value=cfg.talk?'1':'0';$('#tk').onchange=e=>{cfg.talk=e.target.value==='1';if(cfg.talk){cfg.voice=true;$('#vc').value='1'}LS.set('osce-cfg',cfg);talkNote()};talkNote();
+ $('#vc').value=cfg.voice?'1':'0';$('#vc').onchange=e=>{cfg.voice=e.target.value==='1';LS.set('osce-cfg',cfg)};
+ $('#md').value=cfg.mode;$('#tmr').value=String(cfg.timer);
+ $('#md').onchange=e=>{cfg.mode=e.target.value;LS.set('osce-cfg',cfg)};
+ $('#tmr').onchange=e=>{cfg.timer=+e.target.value;LS.set('osce-cfg',cfg)};
+ $('#all').onclick=()=>{run={queue:ST.map((_,i)=>i),idx:0,results:[]};startStation(0)};
+ $('#viva').onclick=()=>viva();
+ if(canResume)$('#res').onclick=()=>{run=sv;run.idx++;startStation(run.queue[run.idx])};
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{run={queue:[+b.dataset.s],idx:0,results:[]};startStation(+b.dataset.s)});
+ scrollTo(0,0);
+}
+
+/* ---------- station run ---------- */
+function startStation(i,only){
+ const s=ST[i],v=pick(s.variants);
+ BR.deep=0;BR.sp=0;BR.tick=null;
+ cur={s,v,i:0,only:only||null,steps:only?onlyFilter(s.steps(v),only):s.steps(v),got:{},miss:[],errs:[],sc:Object.assign({gown:true,arms:'chest',legs:'straight',pos:'right'},s.scene(v)),mem:{},deadline:cfg.timer?Date.now()+cfg.timer*60000:0};
+ s.items.forEach(([k])=>cur.got[k]=0);
+ if(only){Object.assign(cur.sc,{gown:false,arms:'side',_toldExpose:1,felt:true});cur.mem.spot=3;cur.mem.flat='rlum';if(only.includes('rec')||only.includes('rep'))cur.sc.roll=s.id==='shift'}
+ app.innerHTML=`<div class="top"><b><span class="en">${esc(s.code)}</span> · <span class="en">${esc(s.name)}</span></b><span class="row">${only?'<span class="tag" style="background:#fff;color:var(--teal)">الخطوات الضعيفة بس</span>':''}${voiceBtn()}<span class="tm ${cfg.timer?'':'hid'}"><span class="ring" id="rng"></span><span id="tm"></span></span><button id="quit">خروج</button></span></div>
+ <div class="exam"><div class="stage"><div id="scn"></div><div class="cap" id="cap"></div></div>
+ <div><div class="exr">${examinerSVG}<div class="bub"><span class="en" id="say"></span><small id="sayar"></small></div></div>${cfg.mode==='train'?`<div class="vids" style="margin:-4px 0 12px">${vlinks(s.id)}</div>`:''}<div class="panel"><div class="prog"><i id="pr"></i></div><div id="stp"></div></div></div></div>`;
+ $('#quit').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();home()};bindVoice();$('#scn').addEventListener('click',onScn);$('#stp').addEventListener('click',e=>{if(e.currentTarget.classList.contains('lock')){e.stopPropagation();e.preventDefault()}},true);
+ say(s.say,s.sayAr);
+ stopTimer();if(cur.deadline){cur.total=cfg.timer*60000;tick=setInterval(timer,500);timer();bell(1)}
+ render();scrollTo(0,0);
+}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+function timer(){if(!cur)return;const left=Math.max(0,cur.deadline-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const t=$('#tm');if(!t){stopTimer();return}t.textContent=m+':'+String(s).padStart(2,'0');t.parentNode.classList.toggle('low',left<60000);const rg=$('#rng');if(rg)rg.style.setProperty('--p',(left/cur.total).toFixed(3));if(left<60000&&!cur.warned&&left>0){cur.warned=1;bell(1);cap('فاضل دقيقة')}if(!left){stopTimer();bell(2);cur.timeout=1;finishStation()}}
+function say(en,ar){const a=$('#say'),b=$('#sayar');if(a&&en){const ch=a.textContent!==en;a.textContent=en;b.textContent=ar||'';if(ch)speak(en,'en-GB')}}
+function scene(){const sc=Object.assign({},cur.sc,{labels:cfg.mode==='train'&&cur.sc.tap});$('#scn').innerHTML=drawScene(sc)}
+function cap(t){const c=$('#cap');if(c)c.textContent=t||''}
+function addGot(k,w){cur.got[k]=(cur.got[k]||0)+w}
+function act(a){const S=cur.sc;
+ ({greet:()=>S.speech='Hello, I\'m Dr…',explain:()=>{S.speech='May I examine you?';pt('المريض: "اتفضل يا دكتور"')},expose:()=>{S.gown=false;pt('كشفت البطن')},arms:()=>{S.arms='side';pt('المريض فرد إيديه جنبه')},armsflex:()=>{S.arms='side';S.legs='flex';pt('المريض فرد إيديه جنبه وثنى ركبه')},
+ cover:()=>{S.gown=true;S.speech='Thank you';pt('المريض: "شكرًا يا دكتور"')},foot:()=>S.pos='foot',left:()=>S.pos='left',tangent:()=>S.pos='crouch',pain:()=>S.pain=true,calm:()=>S.pain=false,
+ ruler:()=>S.ruler=true,fingers:()=>S.fingers=true,roll:()=>S.roll=true,midhand:()=>S.midhand=true}[a]||(()=>{}))()}
+function pt(t){if(cur){(cur.mem.pt=cur.mem.pt||[]).push(t)}}
+function ptFlush(){if(cur&&cur.mem.pt&&cur.mem.pt.length){const all=cur.mem.pt,q=all.map(t=>(t.match(/"([^"]+)"/)||[])[1]).filter(Boolean),rest=all.filter(t=>!/"/.test(t));cap(rest.join(' · '));cur.mem.pt=[];if(q.length){cur.sc.pts=q.join(' ');cur.sc._ptKeep=1;const b=document.querySelector('#scn');if(b)b.innerHTML=drawScene(Object.assign({},cur.sc,{labels:cfg.mode==='train'&&cur.sc.tap}));speak(cur.sc.pts,'ar-EG')}}}
+function render(){
+ const st=cur.steps[cur.i];
+ $('#pr').style.width=(cur.i/cur.steps.length*100)+'%';
+ $('#stp').classList.remove('lock');cur.sc.tap=false;cur.sc.perc=false;cur.onScn=null;cur.sc.trail=null;BR.deep=0;BR.tick=null;if(cur.sc.pts&&!cur.sc._ptKeep)cur.sc.pts='';cur.sc._ptKeep=0;
+ const ne=cur.errs.length;if(cfg.talk&&(TALK.s||DG.ok())&&ne>(cur.mem.errSeen||0)&&!st.say&&st.t!=='question'&&st.t!=='comment'){cur.mem.errSeen=ne;say('Are you sure about that?','متأكد من اللي عملته؟ هنتكلم فيه في الآخر.')}
+ if(st.say)say(st.say,st.sayAr);
+ else if(st.t==='comment'){const nm=st.nm||st.ptName||st.q.split('؟')[0].split(':')[0];say('Comment on the '+nm.toLowerCase()+'.','علّق على الـ '+nm)}
+ if(st.t!=='multi'&&cur.sc.gown!==false&&!['question'].includes(st.t)&&cur.i>0&&!cur.sc._toldExpose){cur.sc.gown=false;cur.sc._toldExpose=1;say('Please expose the patient first.','اكشف بطن المريض الأول.');}
+ if(st.t!=='multi')cur.sc.speech='';
+ if(st.a&&st.t==='comment')act(st.a);
+ const box=$('#stp');
+ const R=({order:rOrder,multi:rMulti,single:rSingle,comment:rSingle,tap:rTap,points:rPoints,perc:rPerc,reveal:rReveal,question:rQuestion,path:rPath,breath:rBreath})[st.t];
+ if(talkable(st))(DG.ok()?rTalkDG:rTalk)(st,box,R);else R(st,box);
+ scene();
+}
+function nx(){const i=cur.i;const b=$('#stp');if(b)b.classList.add('lock');return()=>{if(cur&&cur.i===i)next()}}
+function next(){cur.i++;if(cur.i>=cur.steps.length)finishStation();else render()}
+function fbBox(box,ok,lines){const d=document.createElement('div');d.className='fb '+(ok?'y':'n');d.innerHTML=lines;box.appendChild(d);const b=document.createElement('button');b.className='btn';b.style.marginTop='10px';b.textContent='التالي';b.onclick=next;box.appendChild(b);b.focus()}
+const pgT=p=>p?` <span class="pg">ص ${esc(p)}</span>`:'';
+
+function rMulti(st,box){
+ const o=shuf(st.o);
+ box.innerHTML=`<div class="q">${esc(st.q)}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><span class="bx"></span><span class="en">${esc(x.t)}</span></button>`).join('')}</div><button class="btn" id="ok">تمام</button>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});
+ $('#ok').onclick=()=>{
+  const sel=[...box.querySelectorAll('.opt')].map(b=>b.classList.contains('on'));
+  const good=[],bad=[],miss=[];
+  o.forEach((x,i)=>{if(sel[i]&&x.ok){addGot(st.k,x.w);good.push(x.t);if(x.a)act(x.a)}else if(sel[i]){cur.errs.push({t:x.t,why:x.why,pg:x.pg});bad.push(x)}else if(x.ok&&x.w){cur.miss.push({k:st.k,t:x.t,pg:st.pg});miss.push(x.t)}});
+  if(st.k==='tech'){seq(['foot','left','crouch','right'].filter(p=>p==='right'||good.some(g=>o.find(x=>x.t===g).a===({crouch:'tangent'}[p]||p))))}
+  else scene();
+  if(st.k==='cover')cur.sc.speech=good.length?'Thank you':'';
+  ptFlush();
+  if(cfg.mode==='train'){box.querySelectorAll('.opt').forEach((b,i)=>b.classList.add(o[i].ok?'good':(sel[i]?'badc':'x')));$('#ok').remove();
+   fbBox(box,!bad.length&&!miss.length,(miss.length?`<b>نسيت:</b><ul>${miss.map(t=>`<li class="en">${esc(t)}</li>`).join('')}</ul>`:'')+(bad.length?`<b>غلط:</b><ul>${bad.map(x=>`<li><span class="en">${esc(x.why)}</span>${pgT(x.pg)}</li>`).join('')}</ul>`:'')+(!bad.length&&!miss.length?'كله صح.':''))}
+  else setTimeout(nx(),st.k==='tech'?2200:(st.k==='approach'||st.k==='cover')?1600:350);
+ };
+}
+function seq(list){let j=0;const go=()=>{if(!cur)return;cur.sc.pos=list[j];scene();cap({foot:'بتبص من آخر السرير',left:'بتبص من الناحية التانية',crouch:'عينك على مستوى البطن',right:'رجعت يمين المريض'}[list[j]]);j++;if(j<list.length)setTimeout(go,550);else setTimeout(()=>cap(''),700)};go()}
+function rSingle(st,box){
+ const o=shuf(st.o);
+ box.innerHTML=`<div class="q">${esc(st.q)}</div>${st.cue?`<div class="cue">${esc(st.cue)}</div>`:''}<div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="en">${esc(x[0])}</span></button>`).join('')}</div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const x=o[+b.dataset.i],w=st.w??itemMax(st.k),right=o.find(y=>y[1]);
+  if(x[1])addGot(st.k,w);else{cur.miss.push({k:st.k,t:right[0],pg:st.pg});if(x[2])cur.errs.push({t:x[0],why:x[2],pg:st.pg})}
+  if(st.a&&st.t==='single')act(st.a);
+  if(st.k==='press'&&x[1])cap('المريض بياخد نفس عميق، وإيدك ثابتة');
+  if(st.k==='size'||st.k==='notch'||st.k==='pole')cur.sc.reveal=true;
+  if(cfg.mode==='train'){box.querySelectorAll('.opt').forEach((c,i)=>{c.disabled=true;if(o[i][1])c.classList.add('good');else if(c===b)c.classList.add('badc')});scene();
+   fbBox(box,x[1],x[1]?'صح.':`<span>الصح: <span class="en">${esc(right[0])}</span></span>${x[2]?`<br><span class="en">${esc(x[2])}</span>`:''}${pgT(st.pg)}`)}
+  else{scene();setTimeout(nx(),250)}
+ });
+}
+function itemMax(k){const it=cur.s.items.find(x=>x[0]===k);return it?it[2]:0}
+function rTap(st,box){
+ cur.sc.tap=true;
+ box.innerHTML=`<div class="q">${esc(st.q)}</div><p class="hint">اضغط على بطن المريض في الصورة.${cfg.mode==='train'?' أسماء المناطق ظاهرة في وضع التدريب.':''}</p>`;
+ cur.onScn=e=>{
+  const r=e.target.closest&&e.target.closest('[data-r]');if(!r||!cur.sc.tap)return;cur.onScn=null;
+  const id=r.dataset.r;let ok=st.ok.includes(id);
+  if(st.ok[0]==='opp'){const f=cur.mem.flat;ok=f&&id===(f==='rlum'?'llum':'rlum')}
+  if(st.k==='flat')cur.mem.flat=id;
+  const[x,y,w,hh]=R[id];if(st.k!=='mid')cur.sc.hands=(cur.sc.hands||[]).concat([st.k==='flick'?[x+w/2+(x+w/2<210?-6:6),y+hh/2,x+w/2<210?90:-90,'strike']:[x+w/2,y+hh/2+18,0,'flat']]);
+  if(st.a)act(st.a);cur.sc.tap=false;
+  if(ok)addGot(st.k,st.w);else cur.miss.push({k:st.k,t:st.right,pg:st.pg});
+  if(st.k==='flick'){const f=cur.mem.flat||'rlum';cur.sc.wave=cur.v.pos?(R[f][0]<210?-1:1):0}
+  scene();
+  if(cfg.mode==='train')fbBox(box,ok,ok?'صح.':`الصح: <span class="en">${esc(st.right)}</span>${pgT(st.pg)}`);
+  else setTimeout(nx(),st.k==='flick'?1400:600);
+ };
+}
+function rPoints(st,box){
+ const s=cur.s,all=shuf(s.points.map((p,i)=>({t:p[0],i})).concat(s.decoys.map((d,i)=>({t:d[0],d:i}))));
+ say('Go ahead and comment on what you see.','علّق على اللي شايفه.');
+ box.innerHTML=`<div class="q">هتعلّق على أنهي نقط؟ اختار كل نقطة لازم تقولها في الـ inspection.</div><p class="hint">التشيك ليست فيها 12 نقطة. اختار اللي تفتكره بس.</p><div class="tiles">${all.map((x,j)=>`<button class="opt" data-j="${j}" aria-pressed="false"><span class="bx"></span><span class="en">${esc(x.t)}</span></button>`).join('')}</div><button class="btn" id="ok" style="margin-top:12px">ابدأ التعليق</button>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});
+ $('#ok').onclick=()=>{
+  const sel=all.filter((x,j)=>box.querySelector(`[data-j="${j}"]`).classList.contains('on'));
+  const add=[];
+  s.points.forEach((p,i)=>{if(sel.some(x=>x.i===i)){addGot('points',.25);add.push({t:'comment',k:'points',w:.25,q:p[0]+'؟',cue:p[1],o:p[2].map((t,j)=>[t,j===0?1:0]),pg:p[3],ptName:p[0]})}else cur.miss.push({k:'points',t:'Comment on: '+p[0],pg:p[3]})});
+  sel.filter(x=>x.d!==undefined).forEach(x=>{const d=s.decoys[x.d];cur.errs.push({t:d[0],why:d[1],pg:d[2]})});
+  cur.steps.splice(cur.i+1,0,...add);
+  if(cfg.mode==='train'){const missed=s.points.filter((p,i)=>!sel.some(x=>x.i===i)).map(p=>p[0]);const dec=sel.filter(x=>x.d!==undefined);$('#ok').remove();
+   fbBox(box,!missed.length&&!dec.length,(missed.length?`<b>نسيت ${missed.length}:</b> <span class="en">${esc(missed.join(' · '))}</span><br>`:'')+(dec.length?`<b>مش من الـ inspection:</b> <span class="en">${esc(dec.map(x=>x.t).join(' · '))}</span>`:'')+(!missed.length&&!dec.length?'افتكرت الـ 12 كلهم.':''))}
+  else next();
+ };
+}
+const ACX={ctx:null};
+function tone(dull){try{if(!ACX.ctx)ACX.ctx=new (window.AudioContext||window.webkitAudioContext)();const c=ACX.ctx,o=c.createOscillator(),g=c.createGain();o.type=dull?'triangle':'sine';o.frequency.value=dull?240:105;g.gain.setValueAtTime(.6,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(dull?.09:.45));o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.5)}catch(e){}}
+function rPerc(st,box){
+ const firstDull=3;cur.sc.perc=true;cur.sc.marks={};let taps=[],orient=null;
+ say('Show me the technique.','وريني التكنيك.');
+ box.innerHTML=`<div class="q">صباعك الـ pleximeter هيكون إزاي؟</div><div class="opts"><button class="opt" data-o="par"><span class="en">Parallel to the flank</span></button><button class="opt" data-o="perp"><span class="en">Across the flank (perpendicular)</span></button></div>
+ <div id="pz" class="hid"><div class="q">اقرع: اضغط على الدواير اللي على بطن المريض. وقف أول ما الصوت يبقى dull.</div><p class="hint">الصوت بيطلع من السماعة. R = resonant، D = dull.</p><div class="perc"><button class="btn" id="here" disabled>الصوت بقى dull هنا: ثبّت صباعك</button></div></div>`;
+ box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{orient=b.dataset.o;box.querySelectorAll('[data-o]').forEach(c=>{c.disabled=true;c.classList.toggle('on',c===b)});$('#pz').classList.remove('hid');bind()});
+ function bind(){cur.sc.hands=percHands(0,orient);scene();cur.onScn=e=>{const c=e.target.closest&&e.target.closest('[data-p]');if(!c||!cur.sc.perc)return;const p=+c.dataset.p;const dull=p>=firstDull;cur.sc.marks[p]=dull?'D':'R';taps.push(p);tone(dull);cur.sc.hands=percHands(p,orient);$('#here').disabled=false;scene()}}
+ setTimeout(()=>{},0);
+ box.addEventListener('click',e=>{if(e.target.id!=='here')return;
+  const last=taps[taps.length-1];const c1=taps[0]===0,c2=orient==='par',c3=last===firstDull;const n=[c1,c2,c3].filter(Boolean).length;
+  const w=n===3?2:n===2?1:0;addGot('perc',w);cur.mem.spot=last;cur.sc.perc=false;
+  if(!c1)cur.miss.push({k:'perc',t:'Start percussing in the centre (at the umbilicus)',pg:'31'});
+  if(!c2)cur.miss.push({k:'perc',t:'Pleximeter finger parallel to the flank',pg:'36'});
+  if(!c3)cur.miss.push({k:'perc',t:'Stop and keep the finger at the first dull note',pg:'31'});
+  cur.sc.marks={};cur.sc.marks[last]=last>=firstDull?'D':'R';cur.sc.hands=[percHands(last,orient)[0]];cur.onScn=null;
+  if(cfg.mode==='train'){e.target.remove();scene();fbBox(box,n===3,n===3?'صح: بدأت من النص، صباعك parallel، ووقفت عند أول dull.':`ناقصك: ${[!c1&&'تبدأ من السرة',!c2&&'صباعك parallel للـ flank',!c3&&'توقف عند أول dull'].filter(Boolean).join('، ')}${pgT('31, 36')}`)}
+  else next();
+ });
+}
+function rReveal(st,box){
+ if(st.kind==='shift'){
+  box.innerHTML=`<div class="q">اقرع على نفس المكان تاني.</div><button class="btn" id="pc">اقرع</button>`;
+  $('#pc').onclick=()=>{$('#stp').classList.add('lock');const p=cur.mem.spot??3,res=cur.v.pos&&p>=3;cur.sc.marks={[p]:res?'R':'D'};tone(!res);scene();cap(res?'الصوت بقى resonant':'الصوت لسه dull');setTimeout(()=>{cap('');cur.sc.roll=false;next()},1300)};
+ }else{
+  box.innerHTML=`<div class="q">نقرت. حاسس بإيه في الإيد التانية؟</div><div class="cue">${cur.v.pos?'حسيت بموجة خبطت في إيدك المفرودة.':'محسيتش بأي موجة في إيدك.'}</div><button class="btn" id="pc">كمّل</button>`;
+  $('#pc').onclick=()=>{cur.sc.wave=false;next()};
+ }
+}
+function rQuestion(st,box){
+ const P=POOL[st.pool],asked=cur.mem.asked=cur.mem.asked||[],left=P.q.filter(x=>!asked.includes(x[0])),q=pick(left.length?left:P.q),K=st.k||'question',W=st.w||1;asked.push(q[0]);
+ const others=shuf(P.q.filter(x=>x!==q)).slice(0,3).map(x=>x[1]);
+ const o=shuf([[q[1],1]].concat(others.map(a=>[a,0])));
+ say(q[0],K==='viva'?'سؤال متابعة من الممتحن':'سؤال الممتحن');cur.sc.speech='';
+ box.innerHTML=`<div class="q">${K==='viva'?'سؤال متابعة (نص درجة، مش في تشيك ليست الملف)':'سؤال الممتحن (درجة واحدة من التشيك ليست)'}</div><div class="cue en">${esc(q[0])}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="en">${esc(x[0])}</span></button>`).join('')}</div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];
+  if(x[1])addGot(K,W);else cur.miss.push({k:K,t:q[0]+' → '+q[1],pg:P.pg});
+  if(cfg.mode==='train'){box.querySelectorAll('.opt').forEach((c,i)=>{c.disabled=true;if(o[i][1])c.classList.add('good');else if(c===b)c.classList.add('badc')});fbBox(box,x[1],x[1]?'صح.':`الصح: <span class="en">${esc(q[1])}</span>${pgT(P.pg)}`)}
+  else setTimeout(nx(),250)});
+}
+
+/* ---------- talk mode: speak with the patient and the examiner ---------- */
+const TALK={d:null,t:null,s:null,on:false,lang:'ar-EG',tgt:null,base:'',ac:null,noMic:false,noVoice:false};
+(function(){const c=window.claude;if(!c||typeof c.use!=='function')return;
+ c.use('sample').then(x=>{TALK.s=x||null;talkNote()}).catch(()=>{});
+ c.use('tts').then(x=>{TALK.t=x||null}).catch(()=>{});
+ c.use('dictation').then(x=>{TALK.d=x||null;if(x){try{
+  x.onPartial(({text})=>talkHear(text,0));
+  x.onFinal(({text})=>talkHear(text,1));
+  x.onState(({state,reason})=>{TALK.on=state!=='idle';if(TALK.on)micShow('');micUI();if(state==='idle'&&reason==='not_granted'){micUI();talkMsg('');micShow('claude')}});
+ }catch(e){}}talkNote()}).catch(()=>{});
+})();
+const TALK_KEYS={approach:'pt',cover:'pt',present:'ex',question:'ex',viva:'ex'};
+function talkable(st){return cfg.talk&&(TALK.s||DG.ok())&&cur&&!cur.noTalk&&TALK_KEYS[st.k]&&(st.t==='multi'||st.t==='single'||st.t==='question')}
+function talkNote(){const n=$('#tknote');if(!n)return;n.textContent=!cfg.talk?'':!IN_CLAUDE?(DG.ok()?'الكلام شغال بـ Deepgram: المريض والممتحن بيسمعوك ويردوا بصوت Cartesia. أول مرة المتصفح هيسألك تسمح بالمايك.':DG.off==='key'?'Deepgram رفض المفتاح. راجعه تحت.':'عشان تتكلم: حط مفتاح Deepgram في الخانة تحت. من غيره المحطات هتفضل بالاختيارات.'):TALK.s?(TALK.d?'المايك شغال في المتصفح ده. أول مرة هيسألك تسمح بالمايك وبإن الصفحة تسأل Claude.':'المايك مش متاح هنا (شغال في Chrome أو نافذة تطبيق Claude الرئيسية)، فهتكتب ردك وClaude هيفهمه ويرد بالصوت.'):'الكلام مش متاح في الفتحة دي، فالمحطات هتفضل بالاختيارات.'}
+function talkMsg(t){const m=$('#tkm');if(m)m.textContent=t||''}
+function talkHear(text,fin){const tx=TALK.tgt;if(!tx||!tx.isConnected)return;
+ if(fin){TALK.base=(TALK.base+(TALK.base?text:text.replace(/^\s+/,'')));tx.value=TALK.base;if(TALK.onPhrase)try{TALK.onPhrase(TALK.base)}catch(e){}}
+ else tx.value=TALK.base+(text?(TALK.base?' ':'')+text:'')}
+function micUI(){const b=$('#mic');if(!b)return;if(!TALK.d||TALK.noMic){b.classList.add('hid');return}b.classList.remove('hid');b.classList.toggle('rec',TALK.on);b.setAttribute('aria-pressed',TALK.on);b.textContent=TALK.on?'وقّف وابعت':'اتكلم'}
+function talkStop(){try{if(TALK.d&&TALK.on)return TALK.d.stop().catch(()=>{})}catch(e){}return Promise.resolve()}
+/* voice: Claude's voice when there is one, the browser's otherwise */
+function talkVoice(text,who){if(!text)return;if(!cfg.voice&&!cfg.talk)return;
+ if(DG.ok()){dgSay(text,who==='pt'?'pt':'ex');return}
+ const lang=who==='en'?'en':'ar';
+ if(TALK.t&&!TALK.noVoice){talkStop().then(()=>TALK.t.speak(String(text).slice(0,1900),{voice:who==='pt'?'rounded':who==='en'?'glassy':'buttery',language:lang}).catch(e=>{if(e&&e.code==='not_granted')TALK.noVoice=true;browserSpeak(text,lang==='en'?'en-GB':'ar-EG')}));return}
+ browserSpeak(text,lang==='en'?'en-GB':'ar-EG')}
+function browserSpeak(t,lang){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.95;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+const TK_PT='You play an adult Egyptian patient lying on the bed in a tropical medicine OSCE station (chronic liver disease with a big abdomen). A medical student is about to examine you. Speak ONLY Egyptian colloquial Arabic, like a simple, polite patient from Egypt, in 1 short sentence (at most 15 words). Answer and cooperate only with what the student actually said; if he asks you to do something (lie flat, put your arms by your side, bend your knees, uncover your belly), say you are doing it. Never coach the student, never mention marks, never say what he forgot. If he says something unclear, ask "مش فاهم يا دكتور، تقصد إيه؟". Do not invent symptoms or a history.';
+const TK_EX='You are the examiner in an OSCE station at an Egyptian medical school (tropical medicine). You are Egyptian and speak like Egyptian examiners do: Egyptian colloquial Arabic mixed with English medical terms, e.g. "إيه هي الـ causes؟", "طب ليه قلت كده؟", "والـ complications؟". Keep every line short (at most 20 words). The student answers by voice, so ignore filler words, small grammar mistakes and speech-to-text errors in medical terms if the meaning is clear. You know this station from the course file and its teaching video, and you watched everything the student did and said in it (given below). Judge ONLY against the model answer and the station facts given (they come from the course file); do not add facts of your own. Ask the way real examiners ask: short, direct, sometimes "طب ليه؟", sometimes a past-years question.';
+
+function talkCtx(){const s=cur.s,S=SEQ[s.id],pr=PRESENT(s.id,cur.v).find(x=>x[1]),P=POOL[(cur.steps.find(x=>x.t==='question')||{}).pool];
+ const done=s.items.filter(([k])=>cur.got[k]>0).map(([k,n,m])=>n+' '+fmt(cur.got[k])+'/'+fmt(m));
+ return 'Station: '+s.code+' '+s.name+'. You asked him: "'+s.say+'"'+
+ '\nThe correct steps, in the order of the teaching video: '+(S?S.s.map(x=>x[0]).join('; '):'')+
+ '\nThe true findings of this patient: '+(pr?pr[0]:'')+
+ '\nWhat he has done so far in this station: marks earned: '+(done.join(', ')||'none yet')+
+ '. Wrong actions he chose: '+(cur.errs.map(e=>e.t).join('; ')||'none')+'. Steps he missed: '+(cur.miss.map(m=>m.t).slice(0,8).join('; ')||'none')+
+ '. What he said to the patient: '+((cur.mem.said||[]).join(' / ')||'nothing')+
+ (P?'\nPast-years examiner questions for this station from the course file (question => answer): '+P.q.map(x=>x[0]+' => '+x[1]).join(' | '):'')}
+function talkTranscript(log){return log.map(m=>(m.who==='me'?'Student':m.who==='pt'?'Patient':'Examiner')+': '+m.text).join('\n')}
+function talkAsk(prompt,tier){if(TALK.ac)try{TALK.ac.abort()}catch(e){}const ac=TALK.ac=new AbortController();return TALK.s.json(prompt,{modelTier:tier||'quick',cache:false,signal:ac.signal})}
+
+function rTalk(st,box,fallback){
+ const role=TALK_KEYS[st.k],c0=cur,i0=cur.i,log=[],hit=new Set(),wrong=new Set();let turns=0,busy=false,closed=false,score=null,fb='',follow=0;
+ const items=role==='pt'?st.o.map((x,j)=>Object.assign({id:'s'+j},x)):null;
+ let q=null,P=null,K=st.k,W=1,model='';
+ if(st.t==='question'){P=POOL[st.pool];const asked=cur.mem.asked=cur.mem.asked||[],left=P.q.filter(x=>!asked.includes(x[0]));q=pick(left.length?left:P.q);asked.push(q[0]);K=st.k||'question';W=st.w||1;model=q[1]}
+ else if(role==='ex'){model=st.o.find(x=>x[1])[0];W=st.w??itemMax(st.k)}
+ const title=role==='pt'?(st.k==='cover'?'خلصت الفحص: كلّم المريض (والممتحن لو عايز)':'كلّم المريض قبل ما تلمسه'):st.t==='question'?(K==='viva'?'سؤال متابعة (نص درجة، مش في تشيك ليست الملف)':'سؤال الممتحن (درجة واحدة من التشيك ليست)'):'قول الـ findings للممتحن بصوتك';
+ const hint=role==='pt'?'اتكلم مع المريض زي الامتحان بالظبط، بالمصري. المريض هيرد عليك، والدرجة على الحاجات اللي قلتها فعلًا. لما تخلص دوس "خلصت".':'جاوب بصوتك زي ما هتقول قدام الممتحن. ممكن يسألك "طب ليه؟" وتكمّل. الدرجة على قد ما كلامك مطابق لإجابة الملف.';
+ box.innerHTML=`<div class="q">${title}</div><p class="hint">${hint}</p>${q?`<div class="cue en">${esc(q[0])}</div>`:''}<div class="chat" id="chat" aria-live="polite"></div><div class="tkin"><button class="btn mic" id="mic" aria-pressed="false">اتكلم</button><textarea id="tx" rows="2" dir="auto" placeholder="${TALK.d&&!TALK.noMic?'اللي هتقوله هيظهر هنا، أو اكتب':'اكتب اللي هتقوله'}"></textarea><button class="btn ghost" id="snd">ابعت</button></div><p class="hint" id="tkm" role="status"></p><div class="row"><button class="btn sec" id="done">${role==='pt'?'خلصت':'خلصت إجابتي'}</button><button class="btn ghost" id="tap">جاوب بالاختيارات بدل الكلام</button></div>`;
+ const tx=$('#tx');TALK.tgt=tx;TALK.base='';micUI();
+ const alive=()=>cur===c0&&cur.i===i0&&!closed&&tx.isConnected;
+ const add=(who,text)=>{log.push({who,text});const d=document.createElement('div');d.className='msg '+who;const b=document.createElement('b');b.textContent=who==='me'?'أنت':who==='pt'?'المريض':'الممتحن';const s=document.createElement('span');s.textContent=text;s.dir='auto';d.append(b,s);const ch=$('#chat');ch.appendChild(d);ch.scrollTop=ch.scrollHeight};
+ const setBusy=v=>{busy=v;['#snd','#done','#tap'].forEach(x=>{const e=$(x);if(e)e.disabled=v});talkMsg(v?'Thinking…':'')};
+ let intr=0,chk=0,lastLen=0;TALK.onPhrase=null;
+ if(role==='ex')TALK.onPhrase=txt=>{const words=txt.trim().split(/\s+/).length;if(busy||chk||intr>=2||!TALK.s||words-lastLen<6)return;lastLen=words;chk=1;const ac=new AbortController();TALK.ic=ac;
+  TALK.s.json(TK_EX+'\n\n'+talkCtx()+'\n\nQuestion asked now: '+(q?q[0]:(PRESENT_SAY[cur.s.id]||'What are your findings?'))+'\nModel answer from the course file: '+model+'\n\nConversation so far:\n'+talkTranscript(log)+'\nStudent (still speaking): '+txt+'\n\nA real examiner lets the student finish, and only cuts in when he says something clearly WRONG (contradicts the model answer or the true findings), not when he is just incomplete. Return JSON only: {"interrupt":"a very short interruption in Egyptian Arabic mixed with English terms, like \\"استنى، ليه قلت tender؟\\", or empty string"}',{modelTier:'quick',cache:false,signal:ac.signal}).then(r=>{chk=0;const it=String(r&&r.interrupt||'').trim();if(!it||!alive()||busy)return;
+   intr++;follow++;const said=tx.value.trim();talkStop().then(()=>{if(!alive())return;const now=tx.value.trim()||said;tx.value='';TALK.base='';if(now){add('me',now);turns++}add('ex',it);talkVoice(it,'ex');talkMsg('الممتحن قاطعك. رد عليه.')})}).catch(()=>{chk=0})};
+ if(role==='ex'){const first=q?q[0]:(PRESENT_SAY[cur.s.id]||'What are your findings?');add('ex',first);if(q){say(q[0],K==='viva'?'سؤال متابعة من الممتحن':'سؤال الممتحن');cur.sc.speech=''}}
+ $('#mic').onclick=()=>{if(!TALK.d||busy)return;
+  if(TALK.on){talkStop().then(()=>{if(tx.value.trim())send()});return}
+  if(window.speechSynthesis)speechSynthesis.cancel();try{TALK.t&&TALK.t.stop()}catch(e){}
+  TALK.base=tx.value.trim();
+  const opt=TALK.lang?{language:TALK.lang}:undefined;
+  TALK.d.start(opt).catch(e=>{const c=e&&e.code;
+   if(c==='not_granted'){micUI();talkMsg('');micShow('claude')}
+   else if(c==='unavailable'&&TALK.lang){TALK.lang=TALK.lang==='ar-EG'?'ar':'';talkMsg('دوس "اتكلم" تاني.')}
+   else if(c==='unavailable'){TALK.noMic=true;micUI();talkMsg('المايك مش متاح هنا، اكتب ردك.')}
+   else if(c==='rate_limited')talkMsg('المايك مشغول، جرّب كمان شوية.');
+   else if(c!=='stopped'&&c!=='dismissed')talkMsg('المايك وقف، جرّب تاني أو اكتب.')});
+ };
+ $('#snd').onclick=()=>{if(TALK.on)talkStop().then(send);else send()};
+ tx.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#snd').click()}};
+ $('#tap').onclick=()=>{closed=true;TALK.onPhrase=null;talkStop();if(TALK.ac)try{TALK.ac.abort()}catch(e){}TALK.tgt=null;fallback(st,box)};
+ $('#done').onclick=()=>{if(busy)return;const t=tx.value.trim();if(t){send(true);return}finish()};
+ async function send(thenFinish){if(busy||!alive())return;const t=tx.value.trim();if(!t){talkMsg('قول أو اكتب حاجة الأول.');return}
+  tx.value='';TALK.base='';add('me',t);turns++;setBusy(true);
+  try{
+   if(role==='pt'){
+    const r=await talkAsk(TK_PT+'\n\nThe checklist steps the student may do (ids): '+items.map(x=>x.id+' = '+x.t).join(' | ')+'\nA step counts only if the student clearly said or did it in his own words (any Arabic or English wording). Greeting counts only if he greeted AND said who he is (name or "أنا دكتور"). Asking permission counts if he explained what he will do or asked "ممكن أكشف عليك؟".\n\nConversation so far:\n'+talkTranscript(log)+'\n\nReturn JSON only: {"reply":"the patient\'s next line in Egyptian Arabic","steps":["ids of ALL steps the student has done so far in the whole conversation"]}');
+    if(!alive())return;
+    const ids=Array.isArray(r&&r.steps)?r.steps.map(String):[];
+    ids.forEach(id=>{const it=items.find(x=>x.id===id);if(!it)return;if(it.ok){if(!hit.has(id)){hit.add(id);if(it.a){act(it.a);cur.mem.pt=[]}}}else wrong.add(id)});
+    const rep=String(r&&r.reply||'').trim();
+    if(rep){add('pt',rep);cur.sc.pts=rep.length>32?rep.slice(0,30)+'…':rep;cur.sc._ptKeep=1;scene();talkVoice(rep,'pt')}else scene();
+    setBusy(false);
+    const need=items.filter(x=>x.ok&&x.w);
+    if(thenFinish||turns>=6||need.every(x=>hit.has(x.id)))setTimeout(()=>{if(alive())finish()},rep?1600:200);
+   }else{
+    const last=thenFinish||follow>=2||turns>=4;
+    const r=await talkAsk(TK_EX+'\n\n'+talkCtx()+'\n\nQuestion asked now: '+(q?q[0]:(PRESENT_SAY[cur.s.id]||'What are your findings?'))+'\nModel answer from the course file: '+model+'\n\nConversation so far:\n'+talkTranscript(log)+'\n\n'+(last?'This is the student\'s last turn: do not ask anything more.':'If ONE important point of the model answer is missing or unclear, you may ask ONE short follow-up in the examiner\'s mixed Egyptian/English style (like "طب الـ consistency إيه؟" or "طب ليه قلت كده؟"). You may instead challenge something wrong he said or a wrong action he did in this station ("طب ليه عملت كذا؟"), or ask one of the past-years questions linked to what he said. If the answer is complete, ask nothing.')+'\nScore the whole conversation against the model answer: 1 = all the key points, 0.5 = some of the key points, 0 = none or wrong.\nReturn JSON only: {"followup":"question or empty string","score":0,"feedback":"one or two short sentences to the student in Egyptian Arabic with English medical terms: what he got right and what he missed"}','default');
+    if(!alive())return;
+    const sc=+(r&&r.score);score=sc>=.75?1:sc>=.25?.5:0;fb=String(r&&r.feedback||'');
+    const fu=String(r&&r.followup||'').trim();
+    setBusy(false);
+    if(fu&&!last&&score<1){follow++;add('ex',fu);talkVoice(fu,'ex')}
+    else finish();
+   }
+  }catch(e){if(!alive())return;setBusy(false);const c=e&&e.code;
+   if(c==='cancelled')return;
+   if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(c)){TALK.s=null;closed=true;TALK.tgt=null;talkMsg('');fallback(st,box);const n=document.createElement('p');n.className='hint';n.textContent='الكلام مش متاح، فكمّل بالاختيارات.';box.prepend(n);return}
+   log.pop();turns--;tx.value=t;
+   if(c==='rate_limited')talkMsg('Claude مشغول دلوقتي. استنى شوية ودوس ابعت تاني.');
+   else if(c==='refused')talkMsg('مقدرش أرد على الجملة دي. قولها بشكل تاني.');
+   else talkMsg('حصلت مشكلة في الرد. دوس ابعت تاني.');
+   const last=$('#chat').lastElementChild;if(last&&last.classList.contains('me'))last.remove();
+  }
+ }
+ function finish(){if(!alive())return;closed=true;talkStop();TALK.tgt=null;TALK.onPhrase=null;if(TALK.ic)try{TALK.ic.abort()}catch(e){}
+  box.querySelectorAll('.tkin,#done,#tap,#tkm').forEach(e=>e.remove());
+  if(role==='pt'){
+   const good=[],miss=[],bad=[];
+   items.forEach(x=>{if(x.ok&&hit.has(x.id)){addGot(st.k,x.w);good.push(x.t)}else if(x.ok&&x.w){cur.miss.push({k:st.k,t:x.t,pg:st.pg});miss.push(x.t)}else if(!x.ok&&wrong.has(x.id)){cur.errs.push({t:x.t,why:x.why,pg:x.pg});bad.push(x)}});
+   if(st.k==='cover'){if(!hit.has('s0'))cur.sc.speech='';else cur.sc.gown=true}
+   cur.mem.said=(cur.mem.said||[]).concat(log.filter(m=>m.who==='me').map(m=>m.text));
+   scene();
+   if(cfg.mode==='train')fbBox(box,!miss.length&&!bad.length,(miss.length?`<b>مقلتهاش:</b><ul>${miss.map(t=>`<li class="en">${esc(t)}</li>`).join('')}</ul>`:'')+(bad.length?`<b>غلط:</b><ul>${bad.map(x=>`<li><span class="en">${esc(x.why)}</span>${pgT(x.pg)}</li>`).join('')}</ul>`:'')+(!miss.length&&!bad.length?'قلت كل حاجة.':'')+pgT(st.pg));
+   else talkNext(box);
+  }else{
+   const s=score===null?0:score;
+   if(st.t==='question'){if(s)addGot(K,W*s);if(s<1)cur.miss.push({k:K,t:q[0]+' → '+q[1],pg:P.pg})}
+   else{if(s)addGot(st.k,W*s);if(s<1)cur.miss.push({k:st.k,t:model,pg:st.pg})}
+   const ack=s===1?'تمام، شكرًا.':s?'ماشي.':'OK.';
+   add('ex',ack);talkVoice(ack,'ex');
+   if(cfg.mode==='train'){const pg=st.t==='question'?P.pg:st.pg;
+    fbBox(box,s===1,`<b>${s===1?'إجابة كاملة':s?'نص الإجابة':'الإجابة مش مطابقة'}</b> (${fmt(W*s)}/${fmt(W)})<br>${fb?`<span dir="auto">${esc(fb)}</span><br>`:''}${s<1?`<span>إجابة الملف: <span class="en">${esc(model)}</span></span>${pgT(pg)}`:''}`)}
+   else talkNext(box);
+  }
+ }
+}
+function talkNext(box){const b=document.createElement('button');b.className='btn';b.style.marginTop='10px';b.textContent='التالي';b.onclick=next;box.querySelectorAll('.tkin,#done,#tap').forEach(e=>e.remove());box.appendChild(b);b.focus()}
+
+
+/* ---------- Deepgram mode: the page opened outside Claude (Voice Agent: listen Deepgram, think managed LLM, speak managed Cartesia) ----------
+   Copied from FitMed's OKSHTY Arabic voice (supabase/functions/meal-scan/deepgram.ts): wss://agent.deepgram.com/v1/agent/converse,
+   Settings with mip_opt_out, speak = Deepgram-managed Cartesia (model_id sonic-3.x, voice by id, language "ar"), the key as the
+   "token" subprotocol. Here the agent also hears (Nova-3, Egyptian Arabic) and thinks (a Deepgram-managed model), and grades
+   through client-side functions. The key is typed by the user and kept only in this browser (localStorage). */
+const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+const DG_URL='wss://agent.deepgram.com/v1/agent/converse',DG_OUT=24000,DG_IN=16000;
+const DG_EX_VOICE='a167e0f3-df7e-4d52-a9c3-f949145efdab';
+const DG_TIERS={std:{m:'claude-haiku-5-5',p:'anthropic',usd:0.075,n:'عادي: Claude Haiku، حوالي 0.075$ للدقيقة'},adv:{m:'claude-sonnet-5-5',p:'anthropic',usd:0.163,n:'أذكى: Claude Sonnet، حوالي 0.163$ للدقيقة'}};
+const DG={c:LS.get('osce-dg',{key:'',vEx:'',vPt:'',model:'sonic-3.6',tier:'std',lang:'ar-EG'}),use:LS.get('osce-dg-use',{ms:0,usd:0}),live:null,one:null,off:'',
+ ok(){return !IN_CLAUDE&&!!this.c.key&&!this.off},
+ save(){LS.set('osce-dg',this.c)},
+ tier(){return DG_TIERS[this.c.tier]||DG_TIERS.std},
+ voice(who){const u=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||'').trim())?String(v).trim().toLowerCase():'';return who==='pt'?(u(this.c.vPt)||u(this.c.vEx)||DG_EX_VOICE):(u(this.c.vEx)||u(this.c.vPt)||DG_EX_VOICE)},
+ count(ms){if(!(ms>0))return;this.use.ms+=ms;this.use.usd+=Math.ceil(ms/1000)/60*this.tier().usd;LS.set('osce-dg-use',this.use);dgUseNote()}};
+
+function dgSettings(o){return{type:'Settings',mip_opt_out:true,tags:['osce'],
+ audio:{input:{encoding:'linear16',sample_rate:DG_IN},output:{encoding:'linear16',sample_rate:DG_OUT,container:'none'}},
+ agent:Object.assign({
+  listen:{provider:{type:'deepgram',model:'nova-3',language:o.lang||DG.c.lang||'ar-EG',smart_format:true}},
+  think:{provider:{type:DG.tier().p,model:DG.tier().m,temperature:.5},prompt:String(o.prompt||'You are a voice only. Never speak on your own; only the messages you are given are said.').slice(0,24000),functions:o.functions||[]},
+  speak:{provider:{type:'cartesia',model_id:DG.c.model||'sonic-3.6',voice:{mode:'id',id:DG.voice(o.who)},language:'ar'}}
+ },o.greeting?{greeting:o.greeting}:{})}}
+
+/* one socket: open, Settings, then the caller drives it. Audio frames come back as binary 16-bit PCM. */
+function dgOpen(o){const s={ws:null,t0:0,ready:false,closed:false,fails:0,o};
+ const go=lang=>{let ws;try{ws=new WebSocket(DG_URL,['token',DG.c.key])}catch(e){o.onErr&&o.onErr('socket');return}
+  s.ws=ws;ws.binaryType='arraybuffer';s.t0=Date.now();let sent=false;
+  const set=()=>{if(sent||ws.readyState!==1)return;sent=true;ws.send(JSON.stringify(dgSettings(Object.assign({},o,{lang}))))};
+  const nudge=setTimeout(set,1500);
+  ws.onopen=()=>{};
+  ws.onmessage=ev=>{if(typeof ev.data!=='string'){o.onAudio&&o.onAudio(ev.data);return}
+   let m={};try{m=JSON.parse(ev.data)}catch(e){return}const t=m.type;
+   if(t==='Welcome')set();
+   else if(t==='SettingsApplied'){s.ready=true;o.onReady&&o.onReady(s)}
+   else if(t==='Error'){const c=String(m.code||''),d=String(m.description||'');
+    if(!s.ready&&!s.fails&&/INVALID_SETTINGS/i.test(c)&&/language|listen/i.test(d)&&lang==='ar-EG'){s.fails=1;try{ws.onclose=null;ws.close()}catch(e){}DG.count(Date.now()-s.t0);go('ar');return}
+    o.onErr&&o.onErr(/INVALID_SETTINGS|PROVIDER|SPEAK|VOICE|MODEL/i.test(c)?'settings':/CREDIT|PAYMENT|QUOTA|INSUFFICIENT/i.test(c)?'credit':'busy',c+' '+d)}
+   else o.onMsg&&o.onMsg(m,s)};
+  ws.onerror=()=>{};
+  ws.onclose=ev=>{clearTimeout(nudge);if(s.closed)return;s.closed=true;DG.count(Date.now()-s.t0);o.onClose&&o.onClose(ev.code===1008||ev.code===4001||ev.code===4003||ev.code===1006&&!s.ready?'key':'closed',ev.code)}};
+ go(o.lang||DG.c.lang||'ar-EG');
+ s.send=x=>{if(s.ws&&s.ws.readyState===1)s.ws.send(typeof x==='string'||x instanceof ArrayBuffer?x:JSON.stringify(x))};
+ s.close=()=>{if(s.closed)return;s.closed=true;DG.count(Date.now()-s.t0);try{s.ws.close()}catch(e){}};
+ return s}
+
+/* playback: 24 kHz PCM queued on one AudioContext; cut at once when he starts talking (barge-in) */
+const DGA={ac:null,next:0,srcs:[],
+ ctx(){if(!this.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ac=new A()}if(this.ac.state==='suspended')this.ac.resume().catch(()=>{});return this.ac},
+ play(buf){const ac=this.ctx();if(!ac||!buf||buf.byteLength<2)return;const n=buf.byteLength>>1,dv=new DataView(buf),f=new Float32Array(n);for(let i=0;i<n;i++)f[i]=dv.getInt16(i*2,true)/32768;
+  const b=ac.createBuffer(1,n,DG_OUT);b.copyToChannel?b.copyToChannel(f,0):b.getChannelData(0).set(f);const src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);
+  const t=Math.max(ac.currentTime+.04,this.next);src.start(t);this.next=t+b.duration;this.srcs.push(src);src.onended=()=>{const i=this.srcs.indexOf(src);if(i>=0)this.srcs.splice(i,1)}},
+ cut(){this.srcs.forEach(s=>{try{s.stop()}catch(e){}});this.srcs=[];this.next=0},
+ left(){const ac=this.ac;return ac?Math.max(0,this.next-ac.currentTime):0}};
+
+/* microphone trouble: say why, and how to turn it back on */
+function micKind(e){const n=e&&e.name||'',m=String(e&&e.message||'').toLowerCase();
+ if(n==='Insecure')return'insecure';
+ if(n==='NotFoundError'||n==='OverconstrainedError'||n==='DevicesNotFoundError')return'none';
+ if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return'busy';
+ if(m.includes('system'))return'os';
+ return'blocked'}
+function micHelp(k){const T={
+ claude:'Claude لسه ما خدش إذن المايك.',
+ blocked:'Chrome قافل المايك للصفحة دي، فمش هيسألك تاني لوحده.',
+ os:'الجهاز نفسه مانع Chrome من المايك.',
+ none:'Chrome مش لاقي مايك متوصل.',
+ busy:'المايك شغال في برنامج تاني (زي Zoom أو WhatsApp أو Teams).',
+ insecure:'الصفحة مفتوحة من مكان مش بيسمح بالمايك (زي معاينة Drive أو متصفح جوه تطبيق).'};
+ const L={
+ claude:['لو فاتح Claude من المتصفح: دوس على الأيقونة اللي على شمال العنوان فوق (جنب claude.ai)، وبعدين <b>Site settings</b>.','عند <b>Microphone</b> اختار <b>Allow</b>، وبعدين اعمل Reload للصفحة.','لو فاتح تطبيق Claude: اسمح للتطبيق بالمايك من إعدادات الجهاز، وافتح الصفحة تاني.'],
+ blocked:location.protocol==='file:'?['افتح <b dir="ltr">chrome://settings/content/microphone</b> في تاب جديد (انسخه في خانة العنوان).','اختار <b>Sites can ask to use your microphone</b>، واتأكد إن المايك الصح مختار فوق، ولو فيه حاجة بتبدأ بـ <b dir="ltr">file:///</b> تحت <b>Not allowed</b> امسحها.','ارجع للصفحة واعمل Reload (F5) ودوس "ابدأ".','لو لسه مش بيسأل: الملف المفتوح من الجهاز ملوش <b>Site settings</b> في Chrome، فافتح الصفحة من لينك https (الخطوات في خانة Deepgram تحت).']
+  :['دوس على الأيقونة اللي على شمال العنوان فوق، وبعدين <b>Site settings</b>.','عند <b>Microphone</b> اختار <b>Allow</b>.','اعمل Reload للصفحة (F5) ودوس "ابدأ" تاني.','لو لسه مش بيسأل: افتح <b dir="ltr">chrome://settings/content/microphone</b> واختار <b>Sites can ask to use your microphone</b>، وشيل الصفحة من <b>Not allowed</b>.'],
+ os:['Windows: الإعدادات ← <b>Privacy &amp; security</b> ← <b>Microphone</b> ← شغّل <b>Microphone access</b> و <b>Let desktop apps access your microphone</b>.','Mac: <b>System Settings</b> ← <b>Privacy &amp; Security</b> ← <b>Microphone</b> ← شغّل <b>Google Chrome</b>، وبعدين اقفل Chrome وافتحه تاني.','ارجع للصفحة ودوس "ابدأ".'],
+ none:['اتأكد إن السماعة اللي فيها مايك متوصلة، أو جرّب مايك اللابتوب.','افتح <b dir="ltr">chrome://settings/content/microphone</b> واختار المايك الصح من القايمة فوق.','اعمل Reload للصفحة ودوس "ابدأ".'],
+ busy:['اقفل البرنامج التاني أو اطلع من المكالمة.','اعمل Reload للصفحة ودوس "ابدأ".'],
+ insecure:['افتح الصفحة من لينك https (الخطوات في خانة Deepgram تحت)، أو من Chrome نفسه مش من جوه تطبيق.','دوس "ابدأ"، وChrome هيسألك عن المايك، اختار <b>Allow</b>.']}[k]||[];
+ return `<div class="michelp" role="alert"><b>${T[k]||'المايك مش شغال.'}</b><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol><p>لحد ما تظبطه، اكتب ردك في الخانة ودوس "ابعت".</p></div>`}
+function micShow(k,where){const box=where||$('#tkm');if(!box)return;let h=box.parentNode&&box.parentNode.querySelector('.michelp');if(h)h.remove();if(!k)return;box.insertAdjacentHTML('afterend',micHelp(k))}
+async function micState(){try{if(!navigator.permissions||!navigator.permissions.query)return'';const r=await navigator.permissions.query({name:'microphone'});return r.state||''}catch(e){return''}}
+
+/* the microphone: 16 kHz linear16 frames to the live socket */
+const DGM={st:null,src:null,proc:null,to:null,muted:false,
+ asking:null,
+ ask(){const live=this.st&&this.st.getTracks().some(t=>t.readyState==='live');
+  if(live){this.st.getTracks().forEach(t=>t.enabled=true);return Promise.resolve(this.st)}
+  this.st=null;if(this.asking)return this.asking;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){const e=new Error('insecure');e.name='Insecure';return Promise.reject(e)}
+  this.asking=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})
+   .then(st=>{this.asking=null;this.st=st;return st},e=>{this.asking=null;throw e});
+  return this.asking},
+ async start(to){this.to=to;const ac=DGA.ctx();if(!ac)throw new Error('noaudio');
+  await this.ask();this.st.getTracks().forEach(t=>t.enabled=true);
+  if(!this.src){this.src=ac.createMediaStreamSource(this.st);this.proc=ac.createScriptProcessor(4096,1,1);const ratio=ac.sampleRate/DG_IN;
+   this.proc.onaudioprocess=e=>{const s=this.to;if(!s||!s.ready||s.closed||this.muted)return;const x=e.inputBuffer.getChannelData(0),n=Math.floor(x.length/ratio),out=new Int16Array(n);
+    for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.min(x.length,Math.floor((i+1)*ratio));let v=0;for(let j=a;j<b;j++)v+=x[j];v/=Math.max(1,b-a);out[i]=Math.max(-32768,Math.min(32767,v*32767))}
+    s.send(out.buffer)};
+   const g=ac.createGain();g.gain.value=0;this.src.connect(this.proc);this.proc.connect(g);g.connect(ac.destination)}},
+ stop(){this.to=null;if(this.st)this.st.getTracks().forEach(t=>t.enabled=false)},
+ release(){this.to=null;if(this.st){this.st.getTracks().forEach(t=>t.stop());this.st=null}try{this.src&&this.src.disconnect();this.proc&&this.proc.disconnect()}catch(e){}this.src=this.proc=null}};
+
+/* one line said by the patient or the examiner (no conversation): Settings, then InjectAgentMessage, like FitMed */
+function dgSay(text,who){if(!text||!DG.ok())return;text=String(text).slice(0,600);
+ if(DG.live&&DG.live.ready&&!DG.live.closed){DG.live.send({type:'InjectAgentMessage',message:text});return}
+ if(DG.one)try{DG.one.close()}catch(e){}DGA.cut();
+ let said=false;const s=DG.one=dgOpen({who:who==='pt'?'pt':'ex',
+  onReady:x=>{said=true;x.send({type:'InjectAgentMessage',message:text})},
+  onAudio:b=>DGA.play(b),
+  onMsg:m=>{if(m.type==='AgentAudioDone')setTimeout(()=>s.close(),Math.max(300,DGA.left()*1000))},
+  onErr:(k)=>{s.close();dgTrouble(k)},onClose:k=>{if(!said&&k==='key')dgTrouble('key')}});
+ setTimeout(()=>s.close(),Math.min(30000,text.length/12*1000+8000))}
+function dgTrouble(k){const t=k==='key'?'Deepgram قفل الاتصال: يا المفتاح غلط يا النت فاصل. راجع المفتاح في الإعدادات تحت.':k==='credit'?'رصيد Deepgram خلص.':k==='settings'?'Deepgram رفض إعداد الصوت (الـ voice ID أو الموديل). جرّب sonic-3 أو voice ID تاني.':'Deepgram مش بيرد دلوقتي، جرّب تاني.';
+ talkMsg(t);const n=$('#dgmsg');if(n)n.textContent=t;if(k==='key'){DG.off='key';talkNote()}}
+function dgUseNote(){const n=$('#dguse');if(n)n.textContent=DG.use.ms?'اتصرف لحد دلوقتي حوالي '+DG.use.usd.toFixed(3)+'$ ('+(DG.use.ms/60000).toFixed(1)+' دقيقة كلام).':''}
+function dgCloseAll(){if(DG.live)try{DG.live.close()}catch(e){}DG.live=null;if(DG.one)try{DG.one.close()}catch(e){}DG.one=null;DGM.release();DGA.cut()}
+
+/* the settings box on the home page (only outside Claude) */
+function dgPanel(){if(IN_CLAUDE)return'';const c=DG.c;
+ return `<div class="dgp" id="dgp"><b>الكلام بـ Deepgram</b><p class="note" style="color:#e8f7f5">المفتاح بتكتبه انت هنا، وبيتحفظ في المتصفح ده بس، ومش بيروح لأي حتة غير Deepgram. الصوت Cartesia من جوه Deepgram، فمش محتاج حساب Cartesia. حط سماعات عشان صوت الممتحن ميدخلش المايك.</p>
+ <div class="set"><label>Deepgram API key <input id="dgk" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="${c.key?'محفوظ ••••':'الصق المفتاح هنا'}"></label>
+ <label>الممتحن بيفكر بـ <select id="dgt"><option value="std">${DG_TIERS.std.n}</option><option value="adv">${DG_TIERS.adv.n}</option></select></label></div>
+ <div class="set"><label>Cartesia voice ID للممتحن <input id="dgve" dir="ltr" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="${esc(c.vEx||'')}"></label>
+ <label>Cartesia voice ID للمريض <input id="dgvp" dir="ltr" autocomplete="off" spellcheck="false" placeholder="لو فاضي نفس صوت الممتحن" value="${esc(c.vPt||'')}"></label>
+ <label>الموديل <select id="dgm"><option>sonic-3.6</option><option>sonic-3.5</option><option>sonic-3</option></select></label></div>
+ <p class="note" style="color:#e8f7f5">نفس الـ voice ID اللي بتستخدمه في FitMed ينفع. أصوات تانية من <a href="https://play.cartesia.ai/voices" target="_blank" rel="noopener" style="color:#fff">مكتبة أصوات Cartesia</a>.</p>
+ ${location.protocol==='file:'?`<div class="michelp"><b>انت فاتح الصفحة كملف من الجهاز.</b> Chrome ساعات مش بيسأل عن المايك للملفات، وملهاش Site settings. الأضمن تفتحها من لينك https، مرة واحدة بس:<ol><li>افتح <b dir="ltr">app.netlify.com/drop</b> واعمل حساب أو ادخل الأول.</li><li>اسحب ملف <b dir="ltr">osce-netlify.zip</b> وارميه في الصفحة (أو فولدر فيه الملف ده باسم <b dir="ltr">index.html</b>)، وهيديك لينك https تفتحه من الكمبيوتر أو الموبايل.</li><li>افتح اللينك، وحط مفتاح Deepgram تاني في الخانة دي (بيتحفظ في المتصفح بس، مش في الملف اللي اترفع).</li><li>لو اللينك طلب باسورد أو دخول، ادخل بنفس حساب Netlify.</li></ol></div>`:''}
+ <div class="row"><button class="btn sec" id="dgsv">احفظ</button><button class="btn ghost" id="dgtest">جرّب الصوت</button><button class="btn ghost" id="dgmic">جرّب المايك</button><button class="btn ghost" id="dgdel">امسح المفتاح</button></div>
+ <p class="note" id="dgmsg" role="status" style="color:#e8f7f5"></p><p class="note" id="dguse" style="color:#e8f7f5"></p></div>`}
+function dgPanelWire(){if(IN_CLAUDE||!$('#dgp'))return;const c=DG.c;
+ $('#dgt').value=c.tier||'std';$('#dgm').value=c.model||'sonic-3.6';dgUseNote();
+ const save=()=>{const k=$('#dgk').value.trim();if(k){c.key=k;$('#dgk').value='';$('#dgk').placeholder='محفوظ ••••'}c.tier=$('#dgt').value;c.model=$('#dgm').value;c.vEx=$('#dgve').value.trim();c.vPt=$('#dgvp').value.trim();DG.off='';DG.save();talkNote()};
+ $('#dgsv').onclick=()=>{save();$('#dgmsg').textContent=c.key?'اتحفظ. اختار "بالكلام" فوق وادخل أي محطة.':'اكتب المفتاح الأول.'};
+ $('#dgmic').onclick=()=>{const m=$('#dgmsg');m.textContent='بيطلب المايك… لو Chrome سألك اختار Allow.';const p=DGM.ask();
+  p.then(()=>{micShow('',m);m.textContent='المايك شغال تمام. ابدأ أي محطة بالكلام.';DGM.release()}).catch(e=>{m.textContent='';micShow(micKind(e),m)});
+  micState().then(st=>{if(st==='denied'){m.textContent='';micShow('blocked',m)}})};
+ $('#dgtest').onclick=()=>{save();if(!c.key){$('#dgmsg').textContent='اكتب المفتاح الأول.';return}$('#dgmsg').textContent='بيجرّب…';DGA.ctx();dgSay('أهلًا يا دكتور. أنا الممتحن. اتفضل، إيه هي الـ causes of hepatomegaly؟','ex');setTimeout(()=>dgSay('ماشي يا دكتور، اتفضل اكشف عليا.','pt'),7000)};
+ $('#dgdel').onclick=()=>{c.key='';DG.save();dgCloseAll();$('#dgk').placeholder='الصق المفتاح هنا';$('#dgmsg').textContent='المفتاح اتمسح من المتصفح ده.';talkNote()}}
+
+/* a live conversation with the patient or the examiner */
+const DG_PT_RULES='\n\nThis is a live voice call. Answer in ONE short sentence of Egyptian colloquial Arabic. You never speak first: wait for the student.\nWhile you talk with him, track the checklist silently: whenever the student has said or done one of the steps below, call the function record_steps with the ids (good ones and wrong ones). Never mention the function, marks or the checklist.';
+const DG_EX_RULES='\n\nThis is a live voice call, like a real OSCE. You already asked the question (it was your greeting). Rules:\n- Be a real, slightly strict Egyptian examiner. Short lines (at most 20 words), Egyptian Arabic with English medical terms.\n- The moment the student says something clearly WRONG (contradicts the model answer or the true findings of this patient), cut in at his next pause with a short challenge like "استنى، ليه قلت tender؟" or "متأكد؟". Do not wait for him to finish. Do not correct him yourself.\n- If an important point of the model answer is missing, ask ONE short follow-up ("طب الـ consistency إيه؟", "طب ليه؟", or one of the past-years questions). At most 2 follow-ups in all.\n- After EVERY answer from the student, call the function grade with the score of the whole conversation so far (1 = all the key points, 0.5 = some, 0 = none or wrong) and short feedback in Egyptian Arabic with English terms. Set done=true when the answer is complete, after 2 follow-ups, or when the student says he finished; then say only a short closing like "تمام، شكرًا" and nothing more.\n- Never read the model answer to him, never mention marks or functions.';
+function rTalkDG(st,box,fallback){
+ const role=TALK_KEYS[st.k],c0=cur,i0=cur.i,log=[],hit=new Set(),wrong=new Set();let turns=0,closed=false,score=null,fb='',ending=false,endT=0;
+ const items=role==='pt'?st.o.map((x,j)=>Object.assign({id:'s'+j},x)):null;
+ let q=null,P=null,K=st.k,W=1,model='';
+ if(st.t==='question'){P=POOL[st.pool];const asked=cur.mem.asked=cur.mem.asked||[],left=P.q.filter(x=>!asked.includes(x[0]));q=pick(left.length?left:P.q);asked.push(q[0]);K=st.k||'question';W=st.w||1;model=q[1]}
+ else if(role==='ex'){model=st.o.find(x=>x[1])[0];W=st.w??itemMax(st.k)}
+ const first=role==='ex'?(q?q[0]:(PRESENT_SAY[cur.s.id]||'What are your findings?')):'';
+ const title=role==='pt'?(st.k==='cover'?'خلصت الفحص: كلّم المريض (والممتحن لو عايز)':'كلّم المريض قبل ما تلمسه'):st.t==='question'?(K==='viva'?'سؤال متابعة (نص درجة، مش في تشيك ليست الملف)':'سؤال الممتحن (درجة واحدة من التشيك ليست)'):'قول الـ findings للممتحن بصوتك';
+ const hint=role==='pt'?'دوس "ابدأ" واتكلم مع المريض بالمصري زي الامتحان. هو بيرد بصوته، والدرجة على اللي قلته فعلًا. لما تخلص دوس "خلصت".':'دوس "ابدأ" والممتحن هيسألك بصوته. جاوب بصوتك، ولو قلت حاجة غلط هيقاطعك. لو قاطعته وهو بيتكلم هيسكت ويسمعك.';
+ box.innerHTML=`<div class="q">${title}</div><p class="hint">${hint}</p>${q?`<div class="cue en">${esc(q[0])}</div>`:''}<div class="chat" id="chat" aria-live="polite"></div><div class="tkin"><button class="btn mic" id="mic" aria-pressed="false">ابدأ</button><textarea id="tx" rows="2" dir="auto" placeholder="أو اكتب هنا لو المكان دوشة"></textarea><button class="btn ghost" id="snd">ابعت</button></div><p class="hint" id="tkm" role="status"></p><div class="row"><button class="btn sec" id="done">${role==='pt'?'خلصت':'خلصت إجابتي'}</button><button class="btn ghost" id="tap">جاوب بالاختيارات بدل الكلام</button></div>`;
+ const tx=$('#tx'),mic=$('#mic');
+ const alive=()=>cur===c0&&cur.i===i0&&!closed&&tx.isConnected;
+ const add=(who,text)=>{log.push({who,text});const d=document.createElement('div');d.className='msg '+who;const b=document.createElement('b');b.textContent=who==='me'?'أنت':who==='pt'?'المريض':'الممتحن';const s=document.createElement('span');s.textContent=text;s.dir='auto';d.append(b,s);const ch=$('#chat');ch.appendChild(d);ch.scrollTop=ch.scrollHeight};
+ const fnPt=[{name:'record_steps',description:'Record checklist steps the student has done so far (silently).',parameters:{type:'object',properties:{ids:{type:'array',items:{type:'string'},description:'ids of the steps done, e.g. ["s0","s2"]'}},required:['ids']}}];
+ const fnEx=[{name:'grade',description:'Grade the student\'s whole answer so far, after every answer.',parameters:{type:'object',properties:{score:{type:'number',description:'1, 0.5 or 0'},feedback:{type:'string',description:'one or two short sentences in Egyptian Arabic with English medical terms: what he got right and what he missed'},done:{type:'boolean',description:'true when the questioning is over'}},required:['score','feedback','done']}}];
+ const prompt=role==='pt'
+  ?TK_PT+DG_PT_RULES+'\n\nThe checklist steps (ids): '+items.map(x=>x.id+' = '+x.t+(x.ok?'':' (WRONG step)')).join(' | ')+'\nA step counts only if the student clearly said or did it in his own words (any Arabic or English wording). Greeting counts only if he greeted AND said who he is (name or "أنا دكتور"). Asking permission counts if he explained what he will do or asked "ممكن أكشف عليك؟".'+(st.k==='cover'?'\nThe examination is over now; he may thank you and cover you.':'')
+  :TK_EX+DG_EX_RULES+'\n\n'+talkCtx()+'\n\nQuestion you asked: '+first+'\nModel answer from the course file: '+model;
+ let sess=null,micP=null;
+ const setMic=on=>{mic.classList.toggle('rec',on);mic.setAttribute('aria-pressed',on);mic.textContent=on?'وقّف الكلام':'ابدأ'};
+ function start(){if(sess||!alive())return;DGA.ctx();if(DG.one)try{DG.one.close()}catch(e){}DG.one=null;talkMsg('بيوصل…');
+  sess=DG.live=dgOpen({who:role,prompt,functions:role==='pt'?fnPt:fnEx,greeting:first?first:undefined,
+   onReady:s=>{if(!alive()){s.close();return}
+    if(!micP){talkMsg('اكتب ردك ودوس "ابعت"، أو دوس "وقّف الكلام" ثم "ابدأ" عشان تتكلم.');setMic(true);return}
+    micP.then(()=>DGM.start(s)).then(()=>{micShow('');talkMsg(role==='pt'?'اتكلم دلوقتي.':'اسمع السؤال وجاوب.');setMic(true)}).catch(e=>{talkMsg('الممتحن والمريض شغالين، بس المايك لأ.');micShow(micKind(e));setMic(true)})},
+   onAudio:b=>{if(alive())DGA.play(b)},
+   onMsg:(m,s)=>{if(!alive())return;const t=m.type;
+    if(t==='UserStartedSpeaking'){DGA.cut()}
+    else if(t==='ConversationText'){const txt=String(m.content||'').trim();if(!txt)return;if(m.role==='user'){add('me',txt);turns++}else{add(role,txt);if(role==='pt'){cur.sc.pts=txt.length>32?txt.slice(0,30)+'…':txt;cur.sc._ptKeep=1;scene()}}}
+    else if(t==='AgentThinking'){talkMsg('…')}
+    else if(t==='AgentStartedSpeaking'){talkMsg('')}
+    else if(t==='AgentAudioDone'){if(ending)setTimeout(()=>{if(alive())finish()},Math.max(400,DGA.left()*1000+300));
+     else if(role==='pt'){const need=items.filter(x=>x.ok&&x.w);if(turns>=8||need.length&&need.every(x=>hit.has(x.id))){ending=true;setTimeout(()=>{if(alive())finish()},Math.max(600,DGA.left()*1000+500))}}}
+    else if(t==='FunctionCallRequest'){(m.functions||[]).forEach(f=>{let a={};try{a=JSON.parse(f.arguments||'{}')}catch(e){}
+      if(f.name==='record_steps'){(Array.isArray(a.ids)?a.ids:[]).map(String).forEach(id=>{const it=items&&items.find(x=>x.id===id);if(!it)return;if(it.ok){if(!hit.has(id)){hit.add(id);if(it.a){act(it.a);cur.mem.pt=[]}}}else wrong.add(id)})}
+      else if(f.name==='grade'){const sc=+a.score;score=sc>=.75?1:sc>=.25?.5:0;fb=String(a.feedback||'');if(a.done===true||turns>=4){ending=true;clearTimeout(endT);endT=setTimeout(()=>{if(alive())finish()},9000)}}
+      if(f.client_side!==false)s.send({type:'FunctionCallResponse',id:f.id,name:f.name,content:'ok'})})}},
+   onErr:(k,d)=>{if(!alive())return;dgTrouble(k);if(k!=='busy'){stopLive();setMic(false)}},
+   onClose:k=>{if(!alive())return;if(k==='key')dgTrouble('key');sess=null;DG.live=null;DGM.stop();setMic(false);if(!ending)talkMsg(k==='key'?$('#tkm').textContent:'المكالمة قفلت. دوس "ابدأ" تكمل، أو "خلصت".')}});
+  setTimeout(()=>{if(alive()&&sess&&sess.ready)return;},0)}
+ function stopLive(){if(sess)try{sess.close()}catch(e){}sess=null;DG.live=null;DGM.stop()}
+ mic.onclick=()=>{if(sess){stopLive();DGA.cut();setMic(false);talkMsg('وقفت. دوس "ابدأ" تكمل أو "خلصت".');return}
+  micP=DGM.ask();micP.catch(e=>{if(alive()){micShow(micKind(e))}});
+  micState().then(st=>{if(st==='denied'&&alive())micShow('blocked')});
+  start()};
+ $('#snd').onclick=()=>{const t=tx.value.trim();if(!t){talkMsg('اكتب حاجة الأول.');return}
+  if(!sess){start();const w=setInterval(()=>{if(!alive()){clearInterval(w);return}if(sess&&sess.ready){clearInterval(w);sess.send({type:'InjectUserMessage',content:t});tx.value=''}},300);setTimeout(()=>clearInterval(w),12000);return}
+  if(!sess.ready){talkMsg('لسه بيوصل، ثانية.');return}sess.send({type:'InjectUserMessage',content:t});tx.value=''};
+ tx.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#snd').click()}};
+ $('#tap').onclick=()=>{closed=true;stopLive();DGA.cut();fallback(st,box)};
+ $('#done').onclick=()=>{if(role==='ex'&&sess&&sess.ready&&!ending&&turns){ending=true;sess.send({type:'InjectUserMessage',content:'خلصت إجابتي يا دكتور.'});clearTimeout(endT);endT=setTimeout(()=>{if(alive())finish()},9000);talkMsg('الممتحن بيقفل…');return}finish()};
+ if(role==='ex')cur.sc.speech='';
+ function finish(){if(!alive())return;closed=true;clearTimeout(endT);stopLive();
+  box.querySelectorAll('.tkin,#done,#tap,#tkm').forEach(e=>e.remove());
+  if(role==='pt'){
+   const good=[],miss=[],bad=[];
+   items.forEach(x=>{if(x.ok&&hit.has(x.id)){addGot(st.k,x.w);good.push(x.t)}else if(x.ok&&x.w){cur.miss.push({k:st.k,t:x.t,pg:st.pg});miss.push(x.t)}else if(!x.ok&&wrong.has(x.id)){cur.errs.push({t:x.t,why:x.why,pg:x.pg});bad.push(x)}});
+   if(st.k==='cover'){if(!hit.has('s0'))cur.sc.speech='';else cur.sc.gown=true}
+   cur.mem.said=(cur.mem.said||[]).concat(log.filter(m=>m.who==='me').map(m=>m.text));
+   scene();
+   if(cfg.mode==='train')fbBox(box,!miss.length&&!bad.length,(miss.length?`<b>مقلتهاش:</b><ul>${miss.map(t=>`<li class="en">${esc(t)}</li>`).join('')}</ul>`:'')+(bad.length?`<b>غلط:</b><ul>${bad.map(x=>`<li><span class="en">${esc(x.why)}</span>${pgT(x.pg)}</li>`).join('')}</ul>`:'')+(!miss.length&&!bad.length?'قلت كل حاجة.':'')+pgT(st.pg));
+   else talkNext(box);
+  }else{
+   const s=score===null?0:score;
+   if(st.t==='question'){if(s)addGot(K,W*s);if(s<1)cur.miss.push({k:K,t:q[0]+' → '+q[1],pg:P.pg})}
+   else{if(s)addGot(st.k,W*s);if(s<1)cur.miss.push({k:st.k,t:model,pg:st.pg})}
+   if(cfg.mode==='train'){const pg=st.t==='question'?P.pg:st.pg;
+    fbBox(box,s===1,`<b>${s===1?'إجابة كاملة':s?'نص الإجابة':score===null?'مفيش إجابة اتسمعت':'الإجابة مش مطابقة'}</b> (${fmt(W*s)}/${fmt(W)})<br>${fb?`<span dir="auto">${esc(fb)}</span><br>`:''}${s<1?`<span>إجابة الملف: <span class="en">${esc(model)}</span></span>${pgT(pg)}`:''}`)}
+   else talkNext(box);
+  }
+ }
+}
+
+/* ---------- reports ---------- */
+function finishStation(){
+ stopTimer();const s=cur.s;talkStop();dgCloseAll();TALK.tgt=null;if(TALK.ac)try{TALK.ac.abort()}catch(e){}
+ BR.deep=0;BR.tick=null;if(window.speechSynthesis)speechSynthesis.cancel();
+ let items=s.items.map(([k,n,max,x])=>({k,n,max,x:!!x,got:Math.min(max,cur.got[k]||0)}));
+ const only=cur.only;if(only)items=items.filter(i=>only.includes(i.k));
+ const sum=f=>items.filter(f).reduce((a,b)=>a+b.got,0),msum=f=>items.filter(f).reduce((a,b)=>a+b.max,0);
+ const got=sum(()=>1),off=sum(i=>!i.x),ext=sum(i=>i.x);
+ const res={only,id:s.id,code:s.code,name:s.name,official:s.official,got,off,ext,offMax:msum(i=>!i.x),extMax:msum(i=>i.x),max:msum(()=>1),items,miss:cur.miss,errs:cur.errs,pages:s.pages,timeout:cur.timeout};
+ run.results.push(res);cur=null;
+ if(!only)pushHist(res);
+ if(run.queue.length>1&&!only)LS.set('osce-run',{queue:run.queue,idx:run.idx,results:run.results});
+ report(res);
+}
+function itemRows(items){return items.map(it=>{const c=it.got>=it.max-1e-9?'':it.got>0?'part':'zero';return`<div class="it ${c}"><span><span class="en">${esc(it.n)}</span>${it.x?' <span class="tag u">إضافة</span>':''}</span><span class="bar"><i style="width:${it.max?it.got/it.max*100:0}%"></i></span><span>${fmt(it.got)}/${fmt(it.max)}</span></div>`}).join('')}
+function report(r){
+ const strong=r.items.filter(i=>i.got>=i.max-1e-9),weak=r.items.filter(i=>i.got<i.max-1e-9);
+ const more=run.idx<run.queue.length-1;
+ const pct=Math.round(r.got/r.max*100);
+ app.innerHTML=`<div class="top"><b>نتيجة المحطة</b><button id="h">الرئيسية</button></div><section class="band"><div class="wrap">
+ <div class="score">${donut(r)}<span class="big hid">${fmt(r.got)}/${fmt(r.max)}</span><div><h2 class="en" style="margin:0">${esc(r.code)} · ${esc(r.name)}</h2>${r.only?'<p class="note">إعادة للخطوات اللي ضيعت فيها درجات بس، فالدرجة على البنود دي بس ومش بتتحفظ في سجل المحطة.</p>':''}<p class="legend"><span><i style="background:var(--teal)"></i>التشيك ليست</span><span><i style="background:var(--acc)"></i>الإضافات</span><span><i style="background:var(--line)"></i>اللي ضاع</span></p><p><b>التشيك ليست: ${fmt(r.off)}/${fmt(r.offMax)}</b> · الإضافات من الفيديوهات والملف: ${fmt(r.ext)}/${fmt(r.extMax)}</p><p class="note">${r.official?'التشيك ليست محسوبة على الملف صفحة '+ST.find(x=>x.id===r.id).sheet:'توزيع تدريبي، مفيش تشيك ليست للطحال في الملف'}. الإضافات (ترتيب الخطوات، تكملة الفحص، الملخص، أسئلة المتابعة) مش في التشيك ليست، بس بتقرّبك من الامتحان الحقيقي${r.timeout?' · الوقت خلص قبل ما تكمّل':''}</p><p><b>${pct>=80?'ممتاز':pct>=60?'كويس، فاضل شوية':'محتاج مراجعة'}</b></p></div></div>
+ ${(()=>{const hh=stHist(r.id);return hh.length>1&&!r.only?`<div class="trend">${spark(hh)}<div><b>تقدمك في المحطة دي</b>${histLine(r.id)}<span class="hl">الخط المتقطع = 80%</span></div></div>`:''})()}
+ <div class="items">${itemRows(r.items)}</div>
+ <div class="cols"><div class="box s"><h3>نقط قوتك</h3>${strong.length?`<ul>${strong.map(i=>`<li class="en">${esc(i.n)}</li>`).join('')}</ul>`:'<p>لسه مفيش بند خدته كامل.</p>'}</div>
+ <div class="box w"><h3>نقط ضعفك</h3>${weak.length?`<p class="note">فيديو المحطة عشان تراجع:</p><div class="vids">${vlinks(r.id)}</div>`:''}${weak.length?`<ul>${weak.map(i=>{const m=r.miss.filter(x=>x.k===i.k);return`<li><b class="en">${esc(i.n)}</b> (${fmt(i.got)}/${fmt(i.max)})${m.map(x=>`<br><span class="en">${esc(x.t)}</span>${pgT(x.pg)}`).join('')}</li>`}).join('')}</ul>`:'<p>مفيش. خدت كل البنود.</p>'}</div>
+ <div class="box"><h3>الفيديو والملف</h3>${diffHTML(r.id).replace('<details class="diff">','<details class="diff" open>')||'<p>مفيش فروق.</p>'}</div>
+ ${r.errs.length?`<div class="box w"><h3>اختيارات غلط عملتها</h3><ul>${r.errs.map(e=>`<li><b class="en">${esc(e.t)}</b><br><span class="en">${esc(e.why||'')}</span>${pgT(e.pg)}</li>`).join('')}</ul></div>`:''}</div>
+ <div class="row" style="margin-top:20px">${more?'<button class="btn" id="nx">المحطة اللي بعدها</button>':run.queue.length>1?'<button class="btn" id="fin">النتيجة النهائية</button>':''}<button class="btn ghost" id="again">أعيد المحطة دي</button>${weak.length?'<button class="btn sec" id="weak">أعيد الخطوات الضعيفة بس</button>':''}</div></div></section>`;
+ $('#h').onclick=home;
+ $('#again').onclick=()=>{run={queue:[ST.findIndex(x=>x.id===r.id)],idx:0,results:[]};startStation(run.queue[0])};
+ if(more)$('#nx').onclick=()=>{run.idx++;startStation(run.queue[run.idx])};
+ if($('#weak'))$('#weak').onclick=()=>{const keys=[...new Set(weak.map(i=>i.k))];run={queue:[ST.findIndex(x=>x.id===r.id)],idx:0,results:[]};startStation(run.queue[0],keys)};
+ if($('#fin'))$('#fin').onclick=final;
+ scrollTo(0,0);
+}
+function final(){
+ const R2=run.results,got=R2.reduce((a,b)=>a+b.got,0),max=R2.reduce((a,b)=>a+b.max,0),off=R2.reduce((a,b)=>a+b.off,0),offMax=R2.reduce((a,b)=>a+b.offMax,0);
+ LS.set('osce-run',null);
+ const hist=LS.get('osce-hist',[]);hist.push({at:Date.now(),got,max,per:R2.map(r=>[r.id,r.got])});LS.set('osce-hist',hist.slice(-20));
+ const weak=[];R2.forEach(r=>r.items.forEach(i=>{if(i.got<i.max-1e-9)weak.push({id:r.id,st:r.code,n:i.n,lost:i.max-i.got,pg:(r.miss.find(m=>m.k===i.k)||{}).pg})}));
+ weak.sort((a,b)=>b.lost-a.lost);
+ const pages=[...new Set(weak.map(w=>w.pg).filter(Boolean))];
+ const best=R2.slice().sort((a,b)=>b.got-a.got)[0],worst=R2.slice().sort((a,b)=>a.got-b.got)[0];
+ app.innerHTML=`<div class="top"><b>النتيجة النهائية</b><button id="h">الرئيسية</button></div><section class="band"><div class="wrap">
+ <div class="score"><span class="big">${fmt(got)}/${max}</span><div><h2 style="margin:0">${Math.round(got/max*100)}% في ${R2.length} محطات</h2><p><b>التشيك ليست لوحدها: ${fmt(off)}/${fmt(offMax)}</b></p><p class="note">أحسن محطة: <span class="en">${esc(best.name)}</span> (${fmt(best.got)}). أضعف محطة: <span class="en">${esc(worst.name)}</span> (${fmt(worst.got)}).</p></div></div>
+ <div class="items">${itemRows(R2.map(r=>({n:r.code+' · '+r.name,max:r.max,got:r.got})))}</div>
+ <div class="cols"><div class="box w"><h3>أكتر حاجات ضيّعت فيها درجات</h3>${weak.length?`<ul>${weak.slice(0,8).map(w=>`<li><span class="en">${esc(w.st)} · ${esc(w.n)}</span>: ضاع ${fmt(w.lost)}${pgT(w.pg)}<div class="vids">${vlinks(w.id)}</div></li>`).join('')}</ul>`:'<p>مضيّعتش ولا درجة.</p>'}</div>
+ <div class="box"><h3>فيديوهات تراجعها</h3>${(()=>{const ks=[...new Set(R2.filter(r=>r.got<r.max*.8).flatMap(r=>SVID[r.id]||[]))];return ks.length?`<div class="vids">${ks.map(vlink).join('')}</div><p class="note">للمحطات اللي جبت فيها أقل من 80%.</p>`:'<p>كل المحطات 80% أو أكتر.</p>'})()}</div>
+ <div class="box"><h3>الصفحات اللي ترجعلها</h3>${pages.length?`<p>${pages.map(p=>`<span class="pg">ص ${esc(p)}</span>`).join(' ')}</p><p class="note">أرقام صفحات ملف Tropical OSCE (النسخة المتصممة 48 صفحة).</p>`:'<p>مفيش.</p>'}</div></div>
+ <div class="row" style="margin-top:20px"><button class="btn" id="again">امتحان كامل تاني</button><button class="btn ghost" id="vv">بنك الأسئلة</button></div></div></section>`;
+ $('#h').onclick=home;$('#again').onclick=()=>{run={queue:ST.map((_,i)=>i),idx:0,results:[]};startStation(0)};$('#vv').onclick=viva;scrollTo(0,0);
+}
+
+/* ---------- viva bank ---------- */
+function viva(ch){
+ stopTimer();
+ const keys=Object.keys(POOL),known=LS.get('osce-known',{});
+ const sel=ch||'all';
+ let list=[];keys.forEach(k=>{if(sel==='all'||sel===k||sel==='wrong')POOL[k].q.forEach((q,i)=>list.push({k,i,q:q[0],a:q[1],pg:POOL[k].pg}))});
+ if(sel==='wrong')list=list.filter(x=>known[x.k+x.i]===0);
+ list=shuf(list);let j=0,right=0,done=0;
+ const draw=()=>{
+  const c=list[j];
+  $('#vb').innerHTML=!list.length?'<p>مفيش أسئلة هنا. لو اخترت "اللي غلطت فيه" يبقى معندكش غلطات متسجلة.</p>':j>=list.length?`<h3>خلصت ${done} سؤال</h3><p>عرفت ${right} منهم.</p><button class="btn" id="rs">تاني</button>`:
+  `<p class="note">${j+1} من ${list.length} · <span class="en">${esc(POOL[c.k].n)}</span>${pgT(c.pg)}</p><span class="en qq">${esc(c.q)}</span><div id="an" class="ans hid"><span class="en">${esc(c.a)}</span></div><div class="row" id="b1"><button class="btn" id="sh">اظهر الإجابة</button></div><div class="row hid" id="b2"><button class="btn" id="y">عرفتها</button><button class="btn ghost" id="n">معرفتهاش</button></div>`;
+  if($('#rs'))$('#rs').onclick=()=>viva(sel);
+  if(!c)return;
+  $('#sh').onclick=()=>{$('#an').classList.remove('hid');$('#b1').classList.add('hid');$('#b2').classList.remove('hid');$('#y').focus()};
+  const mark=v=>{known[c.k+c.i]=v;LS.set('osce-known',known);done++;right+=v;j++;draw()};
+  $('#y').onclick=()=>mark(1);$('#n').onclick=()=>mark(0);
+ };
+ app.innerHTML=`<div class="top"><b>بنك أسئلة الممتحن</b><button id="h">الرئيسية</button></div><section class="band"><div class="wrap">
+ <h2>أسئلة السنين اللي فاتت من الملف</h2><div class="row" style="margin-bottom:16px"><label for="ch">الباب</label><select id="ch"><option value="all">كل الأبواب</option>${keys.map(k=>`<option value="${k}">${esc(POOL[k].n)}</option>`).join('')}<option value="wrong">اللي غلطت فيه قبل كده</option></select></div>
+ <div class="card" id="vb"></div></div></section>`;
+ $('#ch').value=sel;$('#ch').onchange=e=>viva(e.target.value);$('#h').onclick=home;
+ draw();scrollTo(0,0);
+}
+
+home();breathLoop();
+}
+</script>
+</body>
+</html>
